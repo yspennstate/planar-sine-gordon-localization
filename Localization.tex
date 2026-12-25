@@ -1,0 +1,1583 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,longtable,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Localization of the planar sine-Gordon field below the free fermion point},
+  pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\title{Localization of the planar sine-Gordon field\\below the free fermion point}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\maketitle
+\begin{abstract}
+We study the massless continuum sine-Gordon field in the plane at
+$0<\beta<4\pi$ and positive activity. We obtain a power bound for
+the variance of a spatial average with zero integral. It implies
+localization, a translation invariant lift of the gradient law and a
+zero-mass limit taken after infinite volume. We prove that the two
+constructions agree. The common law is mixing of all orders. The argument compares
+only the long wavelengths with the free fermion point. A change of
+measure at shorter wavelengths leaves a quadratic variation term
+whose fluctuations can be controlled under both interacting laws.
+Reflection positivity gives pointwise bounds on the covariance and
+its derivatives. For the neutral gas this yields quantitative screening
+and a Gaussian approximation for smooth charge statistics. For smooth
+strictly convex windows we compute a curvature correction to the
+perimeter term in the charge variance.
+Unrefereed preprints of M.~Li announce stronger localization bounds,
+exponential decay and, for the zero Dirichlet signed charge, a Gaussian
+limit with a faster rate; the proof of the localization bound here is different.
+\end{abstract}
+\noindent{\small\emph{2020 Mathematics Subject Classification.} Primary 81T08, 82B41; secondary 60G60, 82B05.\\
+\emph{Keywords.} Sine-Gordon field, localization, Coleman correspondence, charge screening, reflection positivity.\par}
+
+\section{The infrared problem}\label{sec:intro}
+A planar massless Gaussian free field has logarithmically growing
+variance for differences of widely separated local averages. A
+periodic interaction can suppress this growth despite its infinitely
+many equivalent minima. The issue is to control the field itself,
+including the number of periods separating two observations.
+
+Use the normalization of Bauerschmidt and Webb \cite{BW}. Set
+\leavevmode\phantomsection\label{def:gamma}$\gamma=\beta/(2\pi)$ and write \leavevmode\phantomsection\label{def:phase}$X=\sqrt{\beta}\,\varphi$ for the
+phase. With \leavevmode\phantomsection\label{def:disk}$B_L$ the open disk of radius $L$ about zero, start with a centred
+Gaussian field of covariance \leavevmode\phantomsection\label{def:cov}$\gamma C_{\eps,m}$, where
+\[
+ C_{\eps,m}=2\pi\int_{\eps^2}^\infty e^{s(\Delta-m^2)}\,ds .
+\]
+Weight this law by
+\begin{equation}\label{eq:model}
+ \exp\left\{2z\eps^{-\gamma/2}\int_{B_L}\cos X(x)\,dx\right\},
+ \qquad z>0 .
+\end{equation}
+Expectations always include division by the partition function. For
+real $f\in C_c^\infty(\R^2)$ of integral zero, let \leavevmode\phantomsection\label{def:P}$X(f)=\int Xf$ under
+$\mathcal P$ denote the limiting random variable when first
+$\eps\downarrow0$, then $m\downarrow0$, then $L\uparrow\infty$.
+The joint law modulo constants is given by \cite[Theorem 1.6]{BW}.
+Infinite-volume limits of the neutral Coulomb gas and of the massless model
+below $\beta=4\pi$ go back to Fr\"ohlich \cite{Froehlich}, Park \cite{Park}
+and Fr\"ohlich and Park \cite{FP}. All translations of the interaction disks give
+the same infinite-volume law by inclusion and covariance comparison.
+
+Write \leavevmode\phantomsection\label{def:fR}$f_R(x)=R^{-2}f(x/R)$ and $\tau_y f(x)=f(x-y)$. \leavevmode\phantomsection\label{def:kappa}Put
+\[
+ \kappa=1-\gamma/2,\qquad
+ \alpha_*=\frac{1+\kappa}{1+3\kappa}=\frac{4-\gamma}{8-3\gamma}.
+\]
+Thus $1/2<\alpha_*<1$. In what follows $0<\alpha<\alpha_*$ is arbitrary. Constants may also depend on $\alpha$.
+
+\begin{theorem}[Localization]\label{thm:loc}
+Suppose $0<\gamma<2$ and $z>0$. For $R\ge1$, any real
+$f\in C_c^\infty(B_{1/3})$ of integral zero satisfies
+\begin{equation}\label{eq:power}
+ \|X(f_R)\|_{2,\mathcal P}\le C_{\gamma,z} R^{-\alpha}\|f\|_2 .
+\end{equation}
+For every real $g\in C_c^\infty(\R^2)$,
+\begin{equation}\label{eq:loc}
+ \sup_{y\in\R^2}\E_{\mathcal P}|X(g-\tau_y g)|^2<\infty .
+\end{equation}
+\leavevmode\phantomsection\label{def:P0}There exists a centred stationary lift $\mathcal P^0$ to tempered
+distributions for which \eqref{eq:power} holds also without the
+zero integral condition. The limit $\mathcal P^+$ obtained by taking
+$\eps\downarrow0$, then $L\uparrow\infty$, then $m\downarrow0$
+exists on all Schwartz tests and obeys the same bound.
+\end{theorem}
+
+We construct the two laws separately and prove that they agree
+in Theorem~\ref{thm:commute}. The superscript $+$ refers to the
+positive mass regulator. Translations by integer multiples of $2\pi$
+give distinct laws, as seen from the vanishing variance of large
+averages about the selected mean.
+
+\begin{theorem}[Spatial covariance]\label{thm:decay}
+For either law in Theorem~\ref{thm:loc} the covariance kernel $K$ of $X$
+is smooth away from zero. Its radial profile is completely monotone
+on $(0,\infty)$ and for every multi-index $j$,
+\begin{equation}\label{eq:spatial}
+ |\partial^j K(x)|\le C_{j,\gamma,z}|x|^{-2\alpha-|j|}
+ \qquad (|x|\ge1).
+\end{equation}
+\end{theorem}
+
+The common law satisfies a quantitative mixing estimate for bounded
+Lipschitz functions of finitely many smeared fields
+(Theorem~\ref{thm:mix}). For the two-component plasma the charge
+variance of a smooth test approaches its Dirichlet limit at rate
+$O(R^{-2\alpha})$ (Theorem~\ref{thm:screen}). Since $2\alpha$ can
+be taken larger than one, the third absolute moment of the off-diagonal
+charge kernel is finite. This gives a term of order $R^{-1}$ in the
+variance for a smooth convex window (Corollary~\ref{cor:curve}).
+
+We recall what was known. For $\beta<4\pi$ correlation inequalities give the
+pressure and the correlation functions of the charges, with their scaling in
+$z$ \cite{Froehlich,Park,FP}; exponential decay of these correlations was left
+open in general, see the discussion in \cite[Section~1.3]{BW}. Park \cite{Park}
+used correlation inequalities to construct an infinite-volume massless
+sine-Gordon theory satisfying the Osterwalder--Schrader axioms. Complete
+monotonicity of a radial covariance, as in Theorem~\ref{thm:decay}, is the usual
+consequence of reflection positivity and rotation invariance; the quantitative
+part of that theorem is the bound \eqref{eq:spatial}. Bauerschmidt and Webb
+obtain the law of the field modulo constants for $\beta<6\pi$
+\cite[Theorem~1.6]{BW}, and at $\beta=4\pi$ they prove that the field itself is
+localized and has exponentially decaying correlations \cite[Theorem~1.3]{BW}.
+Bauerschmidt, Mason and Webb \cite[Section~2.2]{BMW} observe that a bound
+$\E|X(g)|^2\le C\|g\|_2^2$ for tests $g$ of integral zero would extend the
+massless measure from distributions modulo constants to distributions, and that
+this bound is known at $\beta=4\pi$. Estimate \eqref{eq:power} is weaker, since
+for $g$ supported in a disk of radius $R$ it allows a constant of order
+$R^{1-\alpha}$, but it still gives the lift for every $\beta<4\pi$. See also
+Vihko \cite{Vihko} for a construction on compact domains and an account of the
+literature.
+
+Two unrefereed preprints of Li announce results that are stronger than several
+of those proved here. The first \cite{Li} states the following for every
+$0<\beta<4\pi$ and $z>0$. The zero Dirichlet, free-gradient and whole-plane
+boundary prescriptions, the last being that of \cite{BW}, have a common limit
+on tests of integral zero, which satisfies $\E|X(g)|^2\le C\|g\|_2^2$. In the
+Dirichlet case all real tests are allowed, with the same bound, and the limit is
+invariant under Euclidean isometries. Correlations of bounded observables of
+the field in separated unit squares, and of the charges, decay exponentially,
+and the reflection positive theory has a spectral gap. The second
+\cite{LiGap} states, for every $0<\beta<8\pi$, that the limit from zero
+Dirichlet boxes exists on all real compactly supported tests, is Euclidean
+invariant, satisfies the same bound, has a spectral gap and has exponentially
+decaying covariances across a strip. For the signed charge of the same limit
+it also states the identity behind \eqref{eq:shift}, the covariance with its
+contact term, the long-wavelength quadratic coefficient, a variance bound of
+order $R^{-2}$, a Gaussian limit with the Dirichlet covariance and exponential
+covariance bounds across a strip. The argument of \cite{Li} reconstructs a
+Gaussian field from noisy phases and compares densities on separated boxes; the
+argument here goes through the free fermion point and gives power rates.
+
+If the statements of \cite{Li} hold, most of the results below follow from them,
+with better rates. The Dirichlet field of \cite{Li} and the field
+$\mathcal P^0$ of Theorem~\ref{thm:loc} agree on tests of integral zero and both
+have vanishing large averages, so they coincide; this gives \eqref{eq:power}
+with $R^{-1}$ in place of $R^{-\alpha}$. The spectral gap, with reflection
+positivity and rotation invariance, keeps the masses in the K\"all\'en--Lehmann
+representation of the covariance away from zero, so $K$ and its derivatives
+decay exponentially, which is stronger than \eqref{eq:spatial}. In
+Theorem~\ref{thm:mix} the covariance of observables in two separated windows
+decays exponentially. In Theorem~\ref{thm:screen} the errors in \eqref{eq:var}
+and \eqref{eq:mgf} become $O(R^{-2})$, because they are controlled by the
+variance of a test of integral zero, and the tail bound for $S$ becomes
+exponential; the error in Corollary~\ref{cor:curve} then becomes $O(R^{-2})$.
+For the zero Dirichlet signed charge, \cite{LiGap} states the Gaussian limit
+and the rate $R^{-2}$ directly.
+What the two preprints do not state is the equality of the two orders of limits
+in Theorem~\ref{thm:commute}, although it may well follow from the common
+limit of \cite{Li}, the complete monotonicity in
+Theorem~\ref{thm:decay} (which follows from reflection positivity as above), and
+the curvature term in Corollary~\ref{cor:curve}.
+
+At $\gamma=2$ the Coleman correspondence proved in \cite{BW}
+gives exponential decay and localization. Here we use its finite-disk
+version. Directly increasing $\gamma$ to $2$ at fixed bare coefficient
+would compare with an effective activity $z\eps^\kappa$ tending to
+zero. We increase the covariance only at wavelengths larger than a
+scale $d$. At shorter wavelengths, replacing the cosine by its
+conditional mean alone could incur an error of order $b^2$, where
+$b$ is the effective fermion activity. The proof estimates the
+\emph{fluctuations} of this error, even as $b$ grows.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Wavelength & Phase covariance coefficient & Role in the comparison\\
+\midrule
+$\eps$ to $d$ & $\gamma$ & Exponential martingale\\
+$d$ to $1$ & $2$ & Martingale for the bracket\\
+Above $1$ & $2$ & Bound differences by gradients\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The method concerns the infrared limit at fixed nonzero activity.
+Uniform ultraviolet estimates for massive models, including the
+recent logarithmic Sobolev inequalities of \cite{Radu}, address a
+different limit. The arguments below require neither an assumed
+mass gap nor the integrable predictions for the charge correlations.
+They give no exponential decay estimate below the free fermion point.
+\section{Covariance comparison and an interior estimate at the free fermion point}
+\label{sec:fermion}
+
+We first give the comparison in the form needed for a change of covariance
+at selected length scales. We then estimate the effect of a finite boundary
+on the free fermion formula. Throughout this section references to numbered
+formulas in Bauerschmidt and Webb \cite{BW} use arXiv:2010.07096v3.
+
+\begin{lemma}[Covariance order]\leavevmode\label{lem:order}
+Let $X$ be a centred real Gaussian field of covariance $K$, tilted by
+$\exp\{\int\cos X(x)\,d\rho(x)\}$ with $\rho$ finite, nonnegative and
+compactly supported. Assume continuous sample paths on compact sets.
+For any real smooth compactly supported $f$,
+$\langle\cos X(f)\rangle_{K,\rho}$ increases when $\rho$ increases
+or $K$ decreases in positive semidefinite order. The second moment
+$\langle X(f)^2\rangle_{K,\rho}$ decreases under either change.
+Moreover, for real $t$,
+\[
+ \langle e^{tX(f)}\rangle_{K,\rho}
+ \le \exp\{t^2 K(f,f)/2\}.
+\]
+\end{lemma}
+
+\begin{proof}
+The order assertions are the Fr\"ohlich--Park inequalities in the
+form of \cite[(3.27)]{BW}. We include the argument to emphasize that
+the coefficient of the cosine is held fixed when comparing two
+covariances. By approximation it suffices to use a finite Gaussian vector
+and a tilt $\exp\{\sum_j a_j\cos \ell_j(X)\}$ with $a_j\ge0$ and real
+linear forms $\ell_j$. For two independent copies $X,Y$, the covariance
+of two cosines is half the mean of the product of their differences.
+Before tilting, $U=(X+Y)/2$ and $V=(X-Y)/2$ are independent and identically
+distributed. Each difference becomes $-2\sin\ell(U)\sin\ell(V)$ and the
+joint tilt becomes $\exp\{2\sum_j a_j\cos\ell_j(U)\cos\ell_j(V)\}$.
+Expansion gives a sum of squares with nonnegative coefficients. This proves
+monotonicity in the tilt. Passing from an invertible $K_1$ to
+$0<K_2\le K_1$ adds a factor
+$\exp\{-\sum_j L_j(X)^2/2\}$ by factoring $K_2^{-1}-K_1^{-1}$.
+Approximate each exponent by
+$n^2(\cos(L_j(X)/n)-1)$. Dominated convergence gives the covariance
+comparison, and adding the same small diagonal to both matrices removes
+the invertibility restriction. Apply the cosine result to $tX(f)$ at
+$t=0$ to obtain the second moment comparison.
+
+For the last bound, shifting by $tKf$ in the Gaussian integral leaves,
+after extracting the displayed Gaussian factor, a ratio of shifted and
+unshifted partition functions. Expand the tilt in complex exponentials.
+Every term before shifting has nonnegative Gaussian expectation, and
+the shift only multiplies it by a phase. This proves the bound. Finite
+quadratures converge by continuity, boundedness of the tilts and the
+Gaussian exponential moment bound for the unweighted linear tests.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:Br}Write $B_r$ for the disk of radius $r$ about zero. In the next lemma
+$X$ has covariance $2C_{\eps,m}$ before the tilt, where
+$C_{\eps,m}=2\pi\int_{\eps^2}^{\infty} e^{s(\Delta-m^2)}\,ds$.
+Thus $X=\sqrt{4\pi}\,\varphi$ in the normalization of
+\cite[(1.1)--(1.2)]{BW}. In general the covariance $\gamma C_{\eps,m}$
+corresponds to their $\beta=2\pi\gamma$.
+
+\begin{lemma}[Free fermion estimate in a disk]\label{lem:disk}
+Let $b\ge1$ and let $f\in C_c^\infty(B_{1/3})$ be real
+with $\int f=0$. Then
+\[
+ \lim_{m\downarrow0}\lim_{\eps\downarrow0}
+ \langle X(f)^2\rangle_{2C_{\eps,m},\,2b\eps^{-1}{\bf1}_{B_1}dx}
+ \le C b^{-2}\|f\|_2^2
+\]
+with an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+Let \leavevmode\phantomsection\label{def:mu}$\mu=Ab$, where $A=4\pi e^{-\gamma_{\rm E}/2}$ and
+$\gamma_{\rm E}$ is Euler's constant. In the full plane the covariance
+of $\varphi$ has Fourier multiplier
+\leavevmode\phantomsection\label{def:F}
+\begin{equation}\label{eq:F}
+ \mu^{-2}F(|p|/\mu),\qquad
+ F(u)=\frac{1}{u^2}-
+ \frac{4\operatorname{arsinh}(u/2)}{u^3\sqrt{4+u^2}}
+\end{equation}
+by \cite[Theorem 1.3, (1.28)--(1.29)]{BW}.
+The singularity at zero is removable and $F$ is bounded. It suffices
+to bound the difference between disk and full-plane variances.
+
+Let \leavevmode\phantomsection\label{def:SD}$S_D$ and $S_\mu$ be the Dirac kernels for masses
+$\mu{\bf1}_{B_1}$ and $\mu$ in \cite[(6.1)--(6.4)]{BW}.
+Write $\mathcal D$ for the differential part of the Dirac operator.
+The multiplier $F$ and the exponent $\alpha_*$ are drawn in
+Figure~\ref{fig:exponent}.
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig_exponent.pdf}
+\caption{Left: the threshold exponent $\alpha_*=(4-\gamma)/(8-3\gamma)$ of
+Theorem~\ref{thm:loc}, with the value $1/2$ dashed. Right: the multiplier $F$
+of \eqref{eq:F}, with $F(0)=1/6$; the dashed curve is $u^{-2}$. The proof of
+Lemma~\ref{lem:disk} uses only that $F$ is bounded.}
+\label{fig:exponent}
+\end{figure}
+Choose $\chi\in C_c^\infty(B_{9/10})$ equal to one on $B_{4/5}$.
+For $y\in B_{3/4}$,
+\[
+ (\mathcal D+\mu)(\chi S_D(\cdot,y))
+       =\delta_y I+[\mathcal D,\chi]S_D(\cdot,y).
+\]
+Applying the full-plane inverse gives, for $x\in B_{3/4}$,
+\[
+ S_D(x,y)-S_\mu(x,y)
+   =\int S_\mu(x,w)[\mathcal D,\chi](w)S_D(w,y)\,dw.
+\]
+Here the inverse acts on compactly supported distributions and the
+commutator is a smooth matrix multiplier supported in the intervening
+annulus. By \cite[Theorem 6.1(i), (6.5)]{BW} the last kernel on that
+annulus is bounded by a polynomial in $\mu$. Formula (6.4) there and
+the small and large argument estimates for \leavevmode\phantomsection\label{def:K01}$K_0,K_1$ give
+$|S_\mu(x,w)|\le C|x-w|^{-1}e^{-\mu|x-w|/2}$.
+The positive separation from the annulus therefore gives
+\[
+ |S_D(x,y)-S_\mu(x,y)|\le C e^{-c\mu},
+ \qquad x,y\in B_{3/4},\quad x\ne y.
+\]
+
+Next we record the two-point correspondence in the disk for every pair of
+complex derivatives, including the mixed pair and tests whose supports overlap.
+Here $\partial$ and $\bar\partial$ are the Wirtinger derivatives for the complex
+coordinate of \cite{BW}, and \leavevmode\phantomsection\label{def:S0}$S=(S_{ij})_{i,j\in\{1,2\}}$ is a Dirac kernel;
+$S_0$ denotes the massless one, whose diagonal entries vanish. To
+$\mathsf D\in\{\partial,\bar\partial\}$ \leavevmode\phantomsection\label{def:zeta}we attach a phase $\zeta_{\mathsf D}$
+and a pair of indices $(a_{\mathsf D},b_{\mathsf D})$ by
+\begin{equation}\label{eq:dictionary}
+ \zeta_\partial=\ii,\quad (a_\partial,b_\partial)=(2,1);\qquad
+ \zeta_{\bar\partial}=-\ii,\quad (a_{\bar\partial},b_{\bar\partial})=(1,2).
+\end{equation}
+\leavevmode\phantomsection\label{def:psi}In this notation the dictionary of \cite[Theorem~1.1, (1.12)]{BW} says that
+$\mathsf D\varphi$ corresponds to
+$\zeta_{\mathsf D}\sqrt\pi\,\bar\psi_{a_{\mathsf D}}\psi_{b_{\mathsf D}}$,
+while $:\!e^{\ii X}\!:$ and $:\!e^{-\ii X}\!:$ correspond to
+$A\bar\psi_1\psi_1$ and $A\bar\psi_2\psi_2$. The published version of
+\cite{BW} prints the opposite sign for $\bar\partial\varphi$; the sign used here
+is that of arXiv version~3, whose errata record the correction. Let
+$g_1,g_2\in C_c^\infty(B_{3/4})$ be real,
+$\mathsf D_1,\mathsf D_2\in\{\partial,\bar\partial\}$, and abbreviate
+$(a_k,b_k)=(a_{\mathsf D_k},b_{\mathsf D_k})$, $\zeta_k=\zeta_{\mathsf D_k}$.
+Write $\E_{D,b}$ for the limit, $\eps\downarrow0$ and then $m\downarrow0$, of
+the expectation in the lemma, so that $b$ is the activity $z$ of \cite{BW} for
+the disk $B_1$, and $\E_0$ for the same limit without interaction. Then
+\begin{equation}\label{eq:disktwo}
+\begin{split}
+ &\E_{D,b}\big[\mathsf D_1\varphi(g_1)\,\mathsf D_2\varphi(g_2)\big]
+ -\E_0\big[\mathsf D_1\varphi(g_1)\,\mathsf D_2\varphi(g_2)\big]\\
+ &\quad=-\pi\zeta_1\zeta_2\iint g_1(x)g_2(y)
+ \big\{S_{a_1b_2}(x,y)S_{a_2b_1}(y,x)
+ -S_{0;a_1b_2}(x,y)S_{0;a_2b_1}(y,x)\big\}\dd x\dd y
+\end{split}
+\end{equation}
+with $S=S_D$ and $\mu=Ab$.
+
+To prove \eqref{eq:disktwo}, \leavevmode\phantomsection\label{def:Phi}call the left side $\Phi(z)$ and the right side
+$\Psi(z)$, where $z$ is the activity and $S$ is the kernel of mass
+$\mu{\bf1}_{B_1}$, $\mu=Az$. By \cite[Theorem~3.1(i),(ii)]{BW} the limits in
+$\Phi$ exist, also for overlapping tests, and $\Phi$ is analytic in a
+neighbourhood of the real axis. By \cite[Theorem~6.1(iii)]{BW} the kernel $S_D$
+continues analytically in $\mu$ to a neighbourhood of the real axis and obeys
+the bound (6.5) there, $|S_D-S_0|\le C(1+|\log|x-y||)$, with $C$ uniform for
+$\mu$ in compact sets. The braces in \eqref{eq:disktwo} are a sum of the
+products $(S-S_0)(S-S_0)$, $(S-S_0)S_0$ and $S_0(S-S_0)$, with the indices and
+arguments as displayed. Hence they are bounded by
+$C(1+\log^2|x-y|+(1+|\log|x-y||)/|x-y|)$, which is integrable, and $\Psi$ is
+analytic. Both $\Phi$ and $\Psi$ vanish at zero.
+
+Let $\ell\ge1$. The one-point functions of $\mathsf D\varphi$ vanish at every
+activity by the symmetry $\varphi\mapsto-\varphi$. Hence, by
+\cite[Theorem~3.1(iii)]{BW}, $\Phi^{(\ell)}(0)$ is the
+truncated free field correlation of
+$\mathsf D_1\varphi(g_1)$, $\mathsf D_2\varphi(g_2)$ and $\ell$ copies of
+$:\!e^{\ii X}\!:({\bf1}_{B_1})+:\!e^{-\ii X}\!:({\bf1}_{B_1})$. These are
+$\ell+2\ge3$ insertions, so \cite[Corollary~2.11]{BW} applies without any
+disjointness of supports and gives
+\[
+ \Phi^{(\ell)}(0)=\pi\zeta_1\zeta_2A^\ell
+ \big\langle\bar\psi_{a_1}\psi_{b_1}(g_1);\bar\psi_{a_2}\psi_{b_2}(g_2);
+ \big(\bar\psi_1\psi_1({\bf1}_{B_1})+\bar\psi_2\psi_2({\bf1}_{B_1})\big)^{;\ell}
+ \big\rangle^{T}_{{\rm FF}(0)} .
+\]
+By \cite[(1.10)]{BW} the correlation on the right is $(-1)^{\ell+1}$ times a
+sum over the cyclic orders of the $\ell+2$ points. Summing over the two values
+of the index at each of the $\ell$ interior points turns the factors along the
+arc from $x$ to $y$, and along the arc from $y$ to $x$, into matrix products.
+\leavevmode\phantomsection\label{def:Ik}Set $I_0=S_0$ and
+\[
+ I_k(x,y)=\int_{B_1^k}S_0(x,u_1)S_0(u_1,u_2)\cdots S_0(u_k,y)
+ \dd u_1\cdots\dd u_k .
+\]
+The cyclic orders with $k$ interior points on the arc from $x$ to $y$
+contribute, after integration,
+\[
+ \binom{\ell}{k}k!(\ell-k)!\,I_k(x,y)_{a_1b_2}I_{\ell-k}(y,x)_{a_2b_1}.
+\]
+On the other hand, iterating
+$\partial_\mu S_D(x,y)=-\int_{B_1}S_D(x,u)S_D(u,y)\dd u$
+\cite[Theorem~6.1(iv)]{BW} gives
+$\partial_\mu^kS_D(x,y)|_{\mu=0}=(-1)^kk!\,I_k(x,y)$. Leibniz' rule shows that
+\[
+\begin{split}
+ &-\partial_\mu^\ell\big[S_{D;a_1b_2}(x,y)S_{D;a_2b_1}(y,x)\big]_{\mu=0}\\
+ &\qquad=(-1)^{\ell+1}\sum_{k=0}^{\ell}\binom{\ell}{k}k!(\ell-k)!\,
+ I_k(x,y)_{a_1b_2}I_{\ell-k}(y,x)_{a_2b_1}.
+\end{split}
+\]
+Cauchy's formula and the bounds above permit differentiation under the
+integral in $\Psi$, and $\partial_z=A\partial_\mu$. Hence
+$\Phi^{(\ell)}(0)=\Psi^{(\ell)}(0)$ for every $\ell$, and $\Phi=\Psi$ by
+analyticity. This proves \eqref{eq:disktwo}.
+
+In the full plane the same formula holds with $S=S_\mu$. For the pairs
+$(\partial,\partial)$ and $(\partial,\bar\partial)$ this is
+\cite[Theorem~1.2, (1.20)--(1.21)]{BW}, written as in (3.21)--(3.22) of its
+proof, and complex conjugation gives the other
+two. Subtracting the disk and plane identities, the Gaussian terms cancel,
+contact terms included, and the difference of the covariances has the kernel
+\[
+ -\pi\zeta_1\zeta_2\big\{S_{D;a_1b_2}(x,y)S_{D;a_2b_1}(y,x)
+ -S_{\mu;a_1b_2}(x,y)S_{\mu;a_2b_1}(y,x)\big\}.
+\]
+Replace one factor at a time and use $|S_D-S_\mu|\le Ce^{-c\mu}$ together with
+$|S_\mu(x,y)|\le C|x-y|^{-1}$. The kernel is bounded in absolute value by
+\[
+ C e^{-c\mu}(1+|x-y|^{-1}),\qquad x,y\in B_{3/4}.
+\]
+The two real partial derivatives are $\partial+\bar\partial$ and, up to sign,
+$\ii(\partial-\bar\partial)$, so the same bound holds for the difference of
+every covariance of real gradient components.
+
+Finally write \leavevmode\phantomsection\label{def:h}$f=\operatorname{div}h$ with
+$h\in C_c^\infty(B_{3/4};\mathbb R^2)$ and $\|h\|_2\le C\|f\|_2$.
+Indeed take a fixed smooth $\eta$ supported in $(-1/2,1/2)$ of
+integral one, put $g(v)=\int f(u,v)\,du$, and use
+\[
+ h_1(u,v)=\int_{-\infty}^u(f(s,v)-\eta(s)g(v))\,ds,\qquad
+ h_2(u,v)=\eta(u)\int_{-\infty}^v g(s)\,ds .
+\]
+The support and norm claims follow from $\int g=0$ and Cauchy--Schwarz.
+The gradient kernel bound and Schur's test now give an error at most
+$C e^{-c\mu}\|f\|_2^2$ in the variance of $\varphi(f)$. The full-plane
+bound, followed by multiplication by $4\pi$, proves the result.
+\end{proof}
+\section{Changing the covariance above a frequency cutoff}\label{sec:uv}
+Here $0<m\le1$. All constants in this section are independent of
+$m$ and the two cutoffs. Keep \leavevmode\phantomsection\label{def:D3}$D=B_1$ fixed.
+For $0<\eps<d\le 1/4$, take \leavevmode\phantomsection\label{def:UY}independent Gaussian fields
+\[
+ U\sim N(0,2C_{d,m}),\qquad
+ Y\sim N(0,q(C_{\eps,m}-C_{d,m})).
+\]
+Use either $0<q<2$, with arbitrary $\eps<d$, or $q=2$ with $\eps\ge d/2$.
+Put $X=U+Y$ and, for $b\ge1$, define
+\begin{equation}\label{eq:tilts}
+ H=2b d^{q/2-1}\eps^{-q/2}\int_D\cos X(x)\,dx,
+ \qquad H_d=2b d^{-1}\int_D\cos U(x)\,dx .
+\end{equation}
+\leavevmode\phantomsection\label{def:PPd}Write $P$ for the law tilted by $e^H$ and $P_d$ for the law of $U$
+tilted by $e^{H_d}$. All tilts are normalized to probability measures.
+Set $L=1+\log(1/d)$, and use \leavevmode\phantomsection\label{def:norm}$\|\cdot\|_{p,\nu}$ for an $L^p$ norm
+under a probability law $\nu$.
+
+\begin{lemma}[Comparison at two cutoffs]\label{lem:shell}
+Fix $0<a<1/3$, put $\xi=(1-3a)/2$ and suppose $1\le b\le d^{-a}$. For every real $f\in C_c^\infty(D)$ with $\int f=0$,
+\begin{equation}\label{eq:shell}\begin{aligned}
+ \|X(f)\|_{2,P}
+ &\le e^{d^\xi/2}\|U(f)\|_{2,P_d}+ C_{q,a}\|f\|_2 d^{1/2},\\
+ \|U(f)\|_{2,P_d}&\le e^{d^\xi/2}\|X(f)\|_{2,P}+ C_{q,a}\|f\|_2 d^{1/2}.
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \leavevmode\phantomsection\label{def:G}$G$ denote the Gaussian law including the independent scale increments
+used below. Write $p_s$ for the planar heat kernel. Realize a contribution
+of covariance $q(C_{r,m}-C_{d,m})$ by integrating
+$\sqrt{2\pi q}\,e^{-m^2s/2}p_{s/2}$ against space-time white noise for
+$r^2<s<d^2$. Denote it by $Y_r$ and reveal it from $r=d$ down to
+$r=\eps$. Thus $Y_d=0$ and $Y_\eps=Y$. Reveal $U$ first.
+
+\subsection*{The exponential change of measure}
+\leavevmode\phantomsection\label{def:Mr}The conditional mean of $H$ during this last part is the martingale
+\[
+ M_r=a_r\int_D\cos(U+Y_r),\qquad
+ a_r=2b d^{q/2-1}\eps^{-q/2}
+ \exp\left\{-\frac q4\int_{\eps^2}^{r^2}e^{-m^2s}\frac{ds}{s}\right\}.
+\]
+In particular $M_\eps=H$,
+$a_r=2b d^{q/2-1}r^{-q/2}(1+O_q(m^2r^2))$ and
+$|M_d-H_d|\le Cb d$. \leavevmode\phantomsection\label{def:Xr}Set $X_r=U+Y_r$. By It\^o's formula the bracket
+of the last part is
+\begin{equation}\label{eq:bracket}
+ V=\int_{\eps^2}^{d^2}2\pi q e^{-m^2s}a_{\sqrt{s}}^2
+ \int_{D^2}p_s(x-y)\sin X_{\sqrt{s}}(x)\sin X_{\sqrt{s}}(y)\,dx\,dy\,ds .
+\end{equation}
+Stochastic integration and integration in $x$ commute by the isometry
+and the positive cutoffs. The heat operator contracts $L^2$ and
+\begin{equation}\label{eq:integral}
+ 0\le V\le C\int_{\eps^2}^{d^2}a_{\sqrt{s}}^2\,ds
+ \le C_q b^2 .
+\end{equation}
+For $q=2$ the last integral uses the bounded ratio $d/\eps$.
+
+Define $Q$ by first tilting $U$ by $e^{H_d}$ and then using the conditional
+density $\exp(H-M_d-V/2)$ for the other scales. This is a probability
+density by the bounded bracket criterion for exponential martingales.
+In particular $U$ under $Q$ has law $P_d$. Direct division gives
+\begin{equation}\label{eq:ratio}
+ \log(dP/dQ)=M_d-H_d+V/2+\text{constant}.
+\end{equation}
+We estimate the fluctuations of this expression under both laws.
+
+For scales from $1$ down to $d$, the conditional mean of $H_d$ has
+coefficient at most $Cb/r$, by the same calculation with $q=2$.
+Its starting value is bounded by $Cb$ and the bracket is at most
+$Cb^2 L$. Consequently $\E_G e^{2H_d}\le e^{Cb^2 L}$. This argument
+uses the exponential martingale with twice the integrand. Applying
+it also to $H-M_d$ conditionally on $U$, and using
+$\E_G e^H,\E_G e^{H_d}\ge1$ by Jensen's inequality, gives
+\begin{equation}\label{eq:density}
+ \|dP/dG\|_{2,G}+\|dQ/dG\|_{2,G}\le 2e^{C_q b^2 L}.
+\end{equation}
+In particular a variable with Gaussian-law tail
+$G(|Z|>t)\le 2\exp(-t^2/(2A^2))$ satisfies
+\begin{equation}\label{eq:tail}
+ \|Z\|_{p,P}+\|Z\|_{p,Q}\le C_{p,q}A b\sqrt L,\qquad 1\le p<\infty .
+\end{equation}
+Indeed apply Cauchy--Schwarz to the event and integrate the minimum
+of one and the resulting bound, splitting at $C_q A b\sqrt L$ for
+a sufficiently large constant. Conditional Gaussian tails with
+deterministic $A$ work as well.
+
+\subsection*{Concentration of the bracket}
+We estimate $V$ by a deterministic constant in three steps. The relevant Gaussian fluctuation scale is
+$C_q b^2 d\sqrt L$. First condition on the scales of $U$ above one, then reveal the scales from one down to $d$,
+then the remaining scales as before. On the last interval the change
+from $\E_G(V\mid U)$ to $V$ has conditional Gaussian concentration with
+parameter $C_q b^2 d$. Indeed a unit shift of the white noise in its
+Cameron--Martin space changes $X_r$ in $L^2(\R^2)$ by at most $Cd$, by
+Cauchy--Schwarz in the scale integral and the heat contraction. Hence
+\eqref{eq:bracket} and \eqref{eq:integral} bound the Lipschitz constant by
+$C_q b^2d$, as claimed. Gaussian concentration \cite{Ledoux} applies first to
+finite-dimensional projections and then by bounded convergence in
+probability for fixed cutoffs.
+
+For $d\le t\le1$, let \leavevmode\phantomsection\label{def:Wt}$W_t$ be the contribution to $U$ from heat times
+$[t^2,\infty)$. The filtration includes all noise at times at least $t^2$. The conditional expectation of $V$ depends on this noise only through $W_t$, by independence of the remaining increments. Conditionally on the scales through $t$, each doubled sine
+product in \eqref{eq:bracket} has mean
+\[
+ A_-(r,t,x,y)\cos(W_t(x)-W_t(y))-
+ A_+(r,t,x,y)\cos(W_t(x)+W_t(y)),
+ \qquad r=\sqrt s,
+\]
+where
+\leavevmode\phantomsection\label{def:Apm}$A_\pm=\exp\{-\frac12\operatorname{Var}_G((X_r-W_t)(x)
+ \pm (X_r-W_t)(y))\}$.
+We have $A_-\le1$ and, by nonnegativity of the heat kernel,
+$A_+\le C(d/t)^2$. We estimate the conditional-mean
+martingale of $V$ as $t$ decreases. By It\^o's formula, apart from an
+absolute constant and a factor $e^{-m^2t^2/2}\le1$, the coefficient of the
+driving noise at heat time $t^2$ is an integral with the weights in
+\eqref{eq:bracket}. In this integral each of the preceding cosine
+terms becomes the corresponding sine times
+\[
+ p_{t^2/2}(x-\cdot)\pm p_{t^2/2}(y-\cdot).
+\]
+For fixed $h=y-x$, integrate first in $x$ with $x,x+h\in D$. The bounded
+coefficient multiplying this kernel has both $L^1$ and $L^2$ norms at most
+$|D|+|D|^{1/2}$ for the difference term, and at most this bound times
+$C(d/t)^2$ for the sum term. Young's inequality and heat kernel
+scaling therefore bound the $L^2$ norm in the noise coordinate by
+\[
+ C\left(\frac{|h|}{t}+\frac{d^2}{t^2}\right).
+\]
+Here the difference kernel uses $\|\nabla p_{t^2/2}\|_1\le C/t$.
+Averaging over $h$ against $p_s$ replaces $|h|$ by at most $Cd$.
+Thus \eqref{eq:integral} bounds the full coefficient in $L^2$ by
+$C_q b^2 d/t$. Its squared integral against $d(t^2)$ on $[d,1]$
+is at most $C_q b^4d^2 L$. The exponential martingale inequality
+therefore gives Gaussian tails for $\E_G(V\mid U)-\E_G(V\mid W_1)$
+with parameter $C_q b^2 d\sqrt L$.
+
+In $\E_G(V\mid W_1)$ drop the sum term and replace the difference cosine
+by one, retaining $A_-$. Call the deterministic result \leavevmode\phantomsection\label{def:vstar}$v_*$. The error
+from the sum is bounded by $C_q b^2d^2$. For the difference term use
+$|1-\cos u|\le |u|$. The increment $W_1(x)-W_1(y)$ has standard
+deviation at most $C|x-y|$ by the Gaussian heat formula. By
+\eqref{eq:tail}, Minkowski and $\int |h|p_s(h)\,dh\le Cd$, this gives
+\[
+ \|\E_G(V\mid W_1)-v_*\|_{4,\nu}\le C_q b^3d\sqrt L,\qquad \nu=P,Q .
+\]
+Combining the three estimates through \eqref{eq:tail} shows that
+$T=M_d-H_d+(V-v_*)/2$ has fourth norm at most $C_q b^3 d L$ under both laws.
+
+\subsection*{Return to the field}
+Set $\xi=(1-3a)/2>0$. Since
+$\log(dP/dQ)=T-\log\E_Q e^T$, Jensen's inequality under each law
+puts $\log\E_Q e^T$ between $\E_Q T$ and $\E_P T$. All the fourth
+norm estimates above hold for every fixed finite $p\ge 4$, by using
+\eqref{eq:tail} with that $p$. Thus
+\[
+ \|\log(dP/dQ)\|_{p,\nu}\le C_{q,p}b^3 d L
+ \le C_{q,p,a}d^{2\xi}L,\qquad \nu=P,Q.
+\]
+Let $A$ be the event $|\log(dP/dQ)|>d^\xi$. By taking $p$ sufficiently
+large, $P(A)+Q(A)\le C_{q,a}d^8$. This is where the strict inequality
+$a<1/3$ is used.
+
+Under $P$, the fourth norm of $X(f)$ is at most $C\|f\|_2$ by
+Lemma~\ref{lem:order}. Indeed
+$\int |\widehat f(p)|^2 |p|^{-2}\,dp\le C\|f\|_2^2$ by Parseval
+and $|\widehat f(p)|\le C|p|\|f\|_2$ near zero.
+The same applies to $U(f)$ under $Q$. Finally $Y(f)$ under $G$
+has variance at most $C d^2\|f\|_2^2$ by the heat operator bound.
+Equation \eqref{eq:tail} bounds its fourth norm under $Q$ by
+$C_q b d\sqrt L\|f\|_2$. The second norm of $X(f){\bf1}_A$ under
+$P$ is at most $C_{q,a}d^2\|f\|_2$ by H\"older. Off $A$ the
+density ratio is at most $\exp(d^\xi)$. Comparing there and applying
+the triangle inequality under $Q$ yields the first inequality in
+\eqref{eq:shell}, since $bd\sqrt L\le C d^{1/2}$. For the reverse
+inequality first replace $U(f)$ by $X(f)$ under $Q$ with this cost.
+Its fourth norm is bounded by $C_q\|f\|_2$ by the same estimates.
+Use H\"older on $A$ under $Q$ and the reverse density ratio off $A$.
+\end{proof}
+\section{From a disk to localization}\label{sec:limit}
+
+\begin{proof}[Proof of Theorem~\ref{thm:loc}]
+Choose $0<a<1/3$ so that $\alpha=a(1+\kappa)/(\kappa+a)$, and let $\xi=(1-3a)/2$. First consider the free fermion covariance at cutoff $d$ tilted by
+$H_d$ in \eqref{eq:tilts}. Apply the second inequality of Lemma~\ref{lem:shell} with $q=2$
+to the consecutive cutoffs $2^{-j}d$ and $2^{-j-1}d$. The two
+couplings agree exactly with those of the free fermion regularization. If $b\le d^{-a}$, the hypotheses
+persist at all finer cutoffs. The product of the multiplicative
+losses is at most $\exp(d^\xi/(2(1-2^{-\xi})))$.
+Summing the geometric series and then using Lemma~\ref{lem:disk} gives
+\begin{equation}\label{eq:dyadic}
+ \limsup_{m\downarrow0}\|U(f)\|_{2,P_d}
+ \le C\|f\|_2\big(b^{-1}+d^{1/2}\big)
+\end{equation}
+for $f$ as in \eqref{eq:power}. The sum is uniform in $m$. One takes
+the fine cutoff to zero at fixed $m$ and uses the iterated limit
+of the disk covariance. For the fixed-volume limit with linear tests see also \cite[Theorem 3.2]{BW}. This step is needed because $b$ will depend on
+the observation scale.
+
+\subsection*{Comparison at the same bare coefficient}
+Restrict the interaction for $f_R$ to $B_R$, which increases the
+second moment by Lemma~\ref{lem:order}. Dilate by $R$ so that the
+disk has radius one. The new parameters are \leavevmode\phantomsection\label{def:Z}$\eps/R,mR$ and
+$Z=zR^{2-\gamma/2}$. Rename the cutoffs $\eps,m$. For large $Z$ put
+\begin{equation}\label{eq:tune}
+ d=Z^{-1/(\kappa+a)},\qquad b=d^{-a},\qquad Z=bd^{-\kappa}.
+\end{equation}
+At each fixed $R$ the cutoff eventually satisfies $\eps<d$.
+The positive semidefinite inequality
+\[
+ \gamma C_{\eps,m}\ \le\
+ \gamma(C_{\eps,m}-C_{d,m})+2C_{d,m}
+\]
+increases the second moment when passing to the right side.
+The tilt of this larger field is exactly $H$ in \eqref{eq:tilts}
+with $q=\gamma$. Lemma~\ref{lem:shell} and \eqref{eq:dyadic} yield
+\[
+ \|X(f_R)\|_{2,\mathcal P}
+ \le C_\gamma\|f\|_2\big(d^a+d^{1/2}\big)
+ \le C_{\gamma,z}\|f\|_2 R^{-\alpha}.
+\]
+For the bounded range of $R$ left over, Gaussian domination suffices.
+Passing second moments through the limits for zero-integral tests
+is justified by the uniform exponential bound in Lemma~\ref{lem:order}.
+The estimate extends to any fixed compact support with a constant
+depending on a containing disk, by dilation.
+
+\subsection*{Restoring the constant mode}
+Choose a smooth radial probability density $\eta$ supported in $B_{1/8}$.
+\leavevmode\phantomsection\label{def:X0}On the space carrying the field modulo constants define
+\[
+ X^0(g)=\lim_{j\to\infty}
+ X\left(g-\left(\int g\right)\eta_{2^j}\right).
+\]
+The limit exists in $L^2$ by \eqref{eq:power} applied to
+$\eta-\eta_2$ and the summability of $2^{-j\alpha}$. More generally
+one may subtract a bump of radius $S$ tending to infinity, with centre
+at distance $O(S)$ from the origin and any fixed smooth probability
+profile. Compare with the dyadic radius immediately below $S$,
+rescale, and apply \eqref{eq:power} to the difference, which has
+bounded support and bounded second norm on that scale. This proves
+independence of the choice and stationarity of the lift.
+
+For $g$ supported in $B_{1/3}$, start the telescoping sum at radius
+$R$, subtracting $(\int g)\eta_R$ from $g_R$. Its first term is
+bounded by $C R^{-\alpha}\|g\|_2$ and the tail by
+$C R^{-\alpha}|\int g|$. This gives the asserted estimate on arbitrary
+tests, and stationarity and the triangle inequality imply
+\eqref{eq:loc}. A smooth partition into translates of bounded sets of
+bounded overlap bounds $\|X^0(g)\|_2$ by a constant times a sum of
+local $L^2$ norms. This is a continuous seminorm on Schwartz space.
+Density and the Bochner--Minlos theorem now give the asserted law.
+
+\subsection*{Removing the mass last}
+Let \leavevmode\phantomsection\label{def:Pm}$\mathcal P_m$ be the infinite-volume limit at positive mass
+from \cite[Theorem 1.7]{BW}. For zero-integral tests the second
+moment is bounded above by the corresponding moment under
+$\mathcal P$, by covariance order. For any compact smooth $g$, apply
+this to $g-(\int g)\eta_S$. Under $\mathcal P_m$ the second norm of
+$X(\eta_S)$ tends to zero for fixed $m$ by the free massive bound
+$C/(mS)$. Under $\mathcal P^0$ it tends to zero by the preceding
+argument. Thus
+\begin{equation}\label{eq:dom}
+ \|X(g)\|_{2,\mathcal P_m}\le\|X^0(g)\|_2 .
+\end{equation}
+Characteristic functions have limits by Lemma~\ref{lem:order} as
+$m\downarrow0$, using symmetry. Bound \eqref{eq:dom} gives continuity
+at zero uniformly in $m$, also on Schwartz space by the same
+partition argument. The limiting law is stationary and symmetric,
+and the second moment bound passes by lower semicontinuity.
+This proves the theorem.
+\end{proof}
+\section{Agreement of the two infinite-volume constructions}\label{sec:commute}
+
+\begin{theorem}\label{thm:commute}
+For $0<\gamma<2$ and $z>0$ the measures $\mathcal P^+$ and $\mathcal P^0$
+of Theorem~\ref{thm:loc} are equal.
+\end{theorem}
+
+We compare pressures first. A determinant estimate shows that the two
+orders have the same density of particles. Local changes of activity
+then propagate this equality to the full hierarchy of signed particle
+correlations. Li \cite[Lemmas 4.2--4.4]{Li} compares boundary conditions
+by the same scheme: order of the charge moments, equality of the
+one-point densities from a pressure comparison, and induction on the
+number of charges by varying the activity.
+
+\subsection{The auxiliary particle process}
+For a \leavevmode\phantomsection\label{def:square}square $D$ of side $L\ge1$, mass $0<m\le1$ and cutoff
+$0<\eps\le1$, let $Z_{D,m,\eps}(w)$ denote the normalizing factor
+in \eqref{eq:model} with $z$ replaced by a bounded nonnegative activity
+$w(x)$ in $D$. We use constant $w=z$ unless specified otherwise.
+Expand the exponential using the two complex phases.
+This defines a finite point process of particles with signs $s=\pm1$,
+since each term after Gaussian expectation is nonnegative.
+Let $N$ count both signs and $Q$ denote their signed sum as measures.
+\leavevmode\phantomsection\label{def:rho}Its factorial densities for a specified list of signs
+$\boldsymbol s=(s_1,\ldots,s_k)$ are
+\begin{equation}\label{eq:marked}
+ \rho^{\boldsymbol s}(x_1,\ldots,x_k)
+ =\left(\prod_{i=1}^k w(x_i)\right)
+ \eps^{-k\gamma/2}
+ \left\langle\cos\left(\sum_{i=1}^k s_i X(x_i)\right)\right\rangle .
+\end{equation}
+After removing the product of activities denote these insertion
+\leavevmode\phantomsection\label{def:Js}densities by $J^{\boldsymbol s}$. By Lemma~\ref{lem:order} they are
+increasing in the background activity and in the mass, and nonnegative.
+This order holds separately for each sign list.
+
+Here are details about the limits in this argument. For fixed $D$,
+\[
+ 0\le \log Z_{D,m,\eps}(w)
+ \le C_\gamma(\|w\|_\infty+\|w\|_\infty^2)|D|.
+\]
+Indeed reveal heat scales from one to $\eps$ as in
+\eqref{eq:bracket}. The initial conditional mean is bounded by
+$C\|w\|_\infty|D|$ and the bracket by
+$C\|w\|_\infty^2|D|\int_0^1 s^{-\gamma/2}\,ds$. Jensen gives the
+lower bound. At fixed volume the limit as $\eps\downarrow0$, followed
+if desired by $m\downarrow0$, exists for the partition function and
+the factorial measures. To see this, stop the conditional-mean
+martingale at a fixed small scale $r$. The omitted tail has squared
+norm $O_{\gamma,w,D}(r^{2-\gamma})$, uniformly in $\eps<r$ and $m$.
+The same argument works with either complex exponential in place of
+the cosine, estimating the real and imaginary parts separately.
+All fixed exponential moments of the real and imaginary parts of
+these integrals are uniformly bounded by the same bracket proof.
+At scale $r$ the deterministic coefficient has a limit and the
+Gaussian phase at fixed points modulo $2\pi$ has a limit, by its
+integer Fourier coefficients. Thus integrated products pass to
+the limit by bounded convergence at scale $r$, and then by the tail
+bound. Exponential series and differentiation in bounded test
+directions for either sign are justified by the uniform exponential
+bounds. This also permits taking $m\downarrow0$ first at fixed
+$\eps$. Denote the limiting partition functions by $Z_{D,m}$ for
+$0\le m\le1$.
+
+Uniformly over these cutoffs the intensity in a constant background
+$z$ is bounded by a constant $C_{\gamma,z}$ independent of the square.
+In fact convexity in $\log z$ and the volume bound give this estimate
+for its spatial average. For any point of $D$ compare its intensity
+by translation with every point of the central half of a square of
+side $4L$ and average there, using \eqref{eq:marked}. This argument
+also applies to a bounded domain enclosed in a square. It follows,
+by increasing the activity on any bounded $B$ by a factor $e^t$,
+that
+\begin{equation}\label{eq:expbulk}
+ \log\E e^{tN(B)}\le t C_{\gamma,ze^t}|B|\qquad(t\ge0).
+\end{equation}
+All constants here may be taken locally bounded in $z$.
+
+Thus for each $m\ge0$ the factorial measures have finite local
+limits on exhaustion, by monotonicity. They determine the local
+laws by \eqref{eq:expbulk}. This construction also works in the
+presence of a bounded local change of activity. The limits are
+independent of the exhaustion by inclusion, so squares and disks
+agree. Write \leavevmode\phantomsection\label{def:pm}$n_m(z)$ for the constant bulk intensity. The spatial
+average in growing squares converges to it, by upper comparison with the bulk and lower comparison
+on interior translates of a fixed unit square. For the latter,
+place a larger box of fixed size around each unit square, use
+monotonicity, then let this fixed size increase after $L\to\infty$. Consequently
+\[
+ p_m(z)=\lim_{L\to\infty}|D|^{-1}\log Z_{D,m}(z)
+       =\int_0^z n_m(u)\frac{du}{u}.
+\]
+Near zero use $n_m(u)\le(u/z)n_m(z)$ from insertion monotonicity.
+In particular $n_m(z)$ is a subgradient of $p_m$ in $\log z$.
+At $m=0$ dilation of \eqref{eq:model} gives
+$p_0(z)=p_0(1)z^{2/(2-\gamma/2)}$.
+
+\subsection{A uniform pressure comparison}
+We claim
+\begin{equation}\label{eq:pmcompare}
+ 0\le p_m(z)-p_0(z)\le C_{\gamma,z}m .
+\end{equation}
+For $0<u<m$ add to the Gaussian phase at mass $m$ an independent
+field $Y$ of covariance $\gamma(C_{\eps,u}-C_{\eps,m})$.
+The partition function at mass $u$ is the average of the partition
+function for mass $m$ with phase shift $Y$. The shift only multiplies
+each particle weight by a complex phase, giving the upper bound by
+$Z_{D,m,\eps}$. For the other direction Jensen's inequality in the
+tilted mass-$m$ law gives
+\[
+ \frac{Z_{D,u,\eps}}{Z_{D,m,\eps}}
+ \ge \E_Y\exp\left\{\int_D n_{D,m,\eps}(x)
+                         (\cos Y(x)-1)\,dx\right\},
+\]
+where $n_{D,m,\eps}$ is the particle intensity. The sine term has
+zero expectation by symmetry.
+
+Write \leavevmode\phantomsection\label{def:Ycirc}$\bar Y=|D|^{-1}\int_D Y$ and $Y^\circ=Y-\bar Y$.
+As $u\downarrow0$ at fixed $D,\eps$, $Y^\circ$ converges in law in
+$L^2(D)$ to a centred Gaussian with covariance $B$, and
+$\bar Y\bmod 2\pi$ converges jointly to an independent uniform angle.
+Indeed the quadratic form on mean-zero tests has Fourier multiplier
+\[
+ 2\pi\gamma\int_{\eps^2}^\infty
+  e^{-s|p|^2}(1-e^{-sm^2})\,ds
+ \le 2\pi\gamma\min\{|p|^{-2},m^2|p|^{-4}\}.
+\]
+It is trace class after projection off constants on $D$, since the
+squared $L^2(D)$ norm of a projected Fourier wave is
+$O_D(\min(1,|p|^2))$. The projected fields converge by coupling
+their Fourier noises. The variance of $\bar Y$ diverges and its
+covariance with any fixed projected test stays bounded by the
+first-order zero at $p=0$. This proves the angle assertion by
+Fourier coefficients. Restricting that angle to $[-1/L,1/L]$, using
+$1-\cos v\le v^2/2$ and the uniform intensity bound, gives
+\[
+ \frac{Z_{D,0,\eps}}{Z_{D,m,\eps}}
+ \ge c_{\gamma,z}L^{-1}\det(I+C_{\gamma,z}B)^{-1/2}.
+\]
+
+For completeness, the decreasing eigenvalues of $B$ satisfy
+$\lambda_1\le C_\gamma L^2$ and
+$\lambda_j\le C_\gamma m^2 L^4/j^2$ for $j\ge4$.
+The first follows from the $|p|^{-2}$ bound by duality and
+Poincar\'e on the square. For the second subdivide into $k^2$
+squares of side $L/k$ and take tests orthogonal to all affine functions
+on each square. For such $h$ and any smooth compactly supported $v$,
+\[
+ \left|\int_D hv\right|\le C(L/k)^2\|h\|_2\|\nabla^2 v\|_2.
+\]
+Subtract an affine function matching the average gradient and value
+on each square and apply Poincar\'e twice. By duality this bounds the
+homogeneous negative Sobolev norm of order two, and the $|p|^{-4}$
+bound and min--max give the claim at index $3k^2+1$, hence the
+stated estimate after adjusting the constant. Therefore
+\[
+ \log\det(I+C_{\gamma,z}B)
+ \le C_{\gamma,z}\big(\log(2L)+mL^2\big)
+\]
+by comparison of $\sum_{j\ge1}\log(1+(A/j)^2)$ with its integral.
+Removing the cutoff and taking the volume limit proves
+\eqref{eq:pmcompare}. By convexity and differentiability of $p_0$
+in $\log z$, it follows that $n_m(z)\to n_0(z)$ for every $z>0$.
+
+\subsection{From density to equality of the laws}
+Denote by \leavevmode\phantomsection\label{def:Jplus}$J_+$ the limit of the bulk insertion measures as
+$m\downarrow0$ and by $J_0$ the bulk measures at mass zero.
+Insertion order gives $J_+\ge J_0$ for every list of signs, also
+after a common bounded local change of activity respecting positivity.
+The two one-point measures agree in the homogeneous background by
+the density identity and sign symmetry.
+
+We induct on the number $k$ of insertions. Suppose they agree for
+a list $\boldsymbol s$ of length $k$ at constant activity. Integrate
+the difference against a nonnegative continuous compactly supported
+product test $F$, and vary the background to $z+t h$ for continuous real
+compactly supported \leavevmode\phantomsection\label{def:testh}$h$. This difference is nonnegative for both
+signs of small $t$ and vanishes at zero. Its derivative at zero
+vanishes. For either measure that derivative before subtraction is
+\[
+ \sum_{\sigma=\pm1}
+ \int F(\mathbf x)h(y)\,J^{\boldsymbol s,\sigma}(d\mathbf x,dy)
+ -J^{\boldsymbol s}(F)\sum_{\sigma=\pm1}J^\sigma(h).
+\]
+This needs a word for $J_+$, which is defined as a limit. \leavevmode\phantomsection\label{def:NmDm}At mass
+$0\le m\le1$, with all insertion measures on the right taken at the constant
+activity $z$, put
+\[
+\begin{split}
+ N_m(t)&=\sum_{l\ge0}\frac{t^l}{l!}\sum_{\boldsymbol\sigma\in\{\pm1\}^l}
+ J_m^{\boldsymbol s,\boldsymbol\sigma}(F\otimes h^{\otimes l}),\\
+ D_m(t)&=\sum_{l\ge0}\frac{t^l}{l!}\sum_{\boldsymbol\sigma\in\{\pm1\}^l}
+ J_m^{\boldsymbol\sigma}(h^{\otimes l}),
+\end{split}
+\]
+where the term $l=0$ of $D_m$ equals one. Expanding the part $th$ of the
+activity in \eqref{eq:model} and using the symmetry $X\mapsto-X$ shows that the
+insertion measure of $\boldsymbol s$ at activity $z+th$, tested on $F$, is
+$N_m(t)/D_m(t)$; this holds in finite volume, and passes to the bulk by the
+domination that follows. Insertion measures are nonnegative and increase with
+the volume and with the mass. For bounded $|t|$ the terms of both series are
+therefore dominated, uniformly in the volume and in $0\le m\le1$, by the terms
+of the same series for the bulk measures at mass one with $F,h,t$ replaced by
+$|F|,|h|,|t|$, and these dominating series converge by \eqref{eq:expbulk}.
+Consequently, as $m\downarrow0$, both series converge to the series $N_+,D_+$
+formed from $J_+$, the convergence is uniform for bounded complex $t$, and for
+small real $t$ the
+insertion measure $J_+$ at activity $z+th$ is $N_+(t)/D_+(t)$. In particular the
+derivative at $t=0$, where the denominator equals one, is given by the display
+for $J_+$ as well as for $J_0$.
+The product terms cancel. For $h\ge0$ each remaining difference
+is nonnegative, hence zero separately. Nonnegative continuous compactly supported
+product tests determine locally finite measures. This proves the induction.
+In particular the signed particle processes in the two orders
+have the same local law.
+
+For $g\in C_c^\infty(\R^2)$ put
+$f_m=(-\Delta+m^2)g/(2\pi\gamma)$. Gaussian translation gives in
+each volume after removing the ultraviolet cutoff
+\[
+ \E_{\rm field}e^{tX(f_m)}
+ =\exp\left\{\frac{t^2}{4\pi\gamma}
+            \int (|\nabla g|^2+m^2g^2)\right\}
+       \E_{\rm gas}e^{\ii t Q(g)} .
+\]
+At finite cutoff the shift uses $e^{\eps^2(\Delta-m^2)}g$ instead
+of $g$, which converges uniformly at fixed volume. Pass to infinite
+volume using the Gaussian moment bound, and then to $m\downarrow0$.
+The $m^2g$ term vanishes in second norm even by free massive
+domination, and the exponential moments of the tested variables
+are uniformly bounded at every fixed argument. For the opposite
+order pass first to $m=0$ in each finite volume in the same way.
+The particle identity just proved yields equality in law for all
+tests $-\Delta g$. These are dense among compact smooth mean-zero
+tests in the norm with squared Fourier weight $|p|^{-2}$.
+Indeed the functions $|p|\widehat g(p)$ have dense span in
+$L^2(dp)$, since any orthogonal vector multiplied by $|p|$ vanishes
+as a distribution. Domination by the free covariance on mean-zero
+tests now gives equality on that entire test space. For unrestricted
+tests subtract a broad unit-integral bump times the integral of the
+test. Its contribution tends to zero under both laws by
+Theorem~\ref{thm:loc}. This proves Theorem~\ref{thm:commute}.
+\section{Reflection and pointwise estimates}\label{sec:rp}
+
+\begin{lemma}\label{lem:rp}
+For either lift of Theorem~\ref{thm:loc}, reflection $\theta$ in a
+line and any real test $g$ supported strictly on one side,
+$\E[X(g)X(g\circ\theta)]\ge0$.
+\end{lemma}
+
+\begin{proof}
+We give the approximation argument because reflection positivity
+need not hold for the heat cutoff. At fixed $m>0$, let \leavevmode\phantomsection\label{def:T}$T$ be the
+Gaussian phase with covariance $\gamma C_{0,m}$ as a distribution.
+Reflection positivity follows by conditioning on the trace along the
+line. Equivalently, Fourier transformation along the line gives the
+reflected covariance kernel, in the normal coordinates $s,t>0$,
+\[
+ \frac{\pi\gamma}{\sqrt{p^2+m^2}}
+ e^{-(s+t)\sqrt{p^2+m^2}} .
+\]
+It is a positive form. Gaussian exponential tests inherit positivity
+by the power series for the exponential and the Schur product
+theorem. Density gives the same for square integrable functions
+of the field on the half-plane.
+
+For a bounded compactly supported real function $w$, the random
+variable \leavevmode\phantomsection\label{def:Iw}
+\[
+ I(w)=\lim_{\eps\downarrow0}
+ \eps^{-\gamma/2}\int w(x)\cos T_\eps(x)\,dx
+\]
+exists in $L^2$ in the white noise realization of Section~\ref{sec:uv},
+where $T_\eps$ uses heat times at least $\eps^2$. It is measurable
+in the field $T$ on every neighborhood of the support. Here are details.
+For a Gaussian regularization $T'$ \leavevmode\phantomsection\label{def:var}use the normalized exponential
+$e^{\ii T'(x)+\Var(T'(x))/2}$. Products with another such exponential
+or its conjugate have expectation $\exp(\mp\Cov(T'(x),T''(y)))$.
+For two heat cutoffs the cross covariance uses the larger cutoff.
+For smooth nonnegative compactly supported convolution mollifiers
+and mixed approximations the covariance is the corresponding convolution
+of the full or cutoff kernel. On bounded sets all these kernels are
+nonnegative and bounded above by
+$C_m+\gamma\log_+(1/|x-y|)$, uniformly for small regularization scales.
+Indeed at separations larger than twice the smoothing radii this
+follows from the heat integral, and at smaller separations rescale by
+the larger mollifier radius and integrate the logarithm against a
+bounded density. They converge off the diagonal to the same kernel.
+Since $\gamma<2$, dominated convergence proves the common $L^2$ limit.
+The prefactor $\eps^{-\gamma/2}\exp(-\Var(T_\eps(x))/2)$ tends
+to a finite positive constant. This proves the measurability claim
+using convolution inside the neighborhood.
+
+The heat approximants to $I(w)$ have uniformly bounded exponential
+moments of each fixed order. Use the argument of \eqref{eq:integral}
+from scale one down to $\eps$ with $q=\gamma$, inserting $w$ in place
+of the disk indicator. The starting value is bounded by $C\|w\|_1$
+and the bracket by $C_\gamma\|w\|_2^2$, uniformly for $0<m\le1$.
+The same holds with a sine term and with complex coefficients by
+taking real and imaginary parts. Thus exponentials converge in
+every finite $L^p$ at fixed $m$. The linear tests converge jointly.
+A disk symmetric across the line gives a tilt which is the product of
+a half-plane functional and its reflection. One can omit a thin strip
+along the line and then restore it by the same moment bounds.
+The continuum finite-volume law is therefore reflection positive.
+
+For the massless law modulo constants use zero-integral probes and
+take limits in the indicated order. Fourth moments are uniformly
+bounded by Lemma~\ref{lem:order}. For general $g$ subtract a spread
+bump of matching integral in the same half-plane, centred a distance
+twice its radius from the line. The proof of Theorem~\ref{thm:loc}
+applies to this bump and its reflection. Alternatively, for $\mathcal P^+$ first
+use the bounded functional $\sin(tX(g))/t$ in the limiting procedure.
+Then take $t$ to zero by the second moment bound. Translation invariance
+permits the use of any line.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decay}]
+Let \leavevmode\phantomsection\label{def:Kh}$\psi$ be a nonnegative radial smooth probability density
+supported in $B_1$, let $K_h=K*\psi_h*\psi_h$ and write $k_h(r)=K_h(r,0)$; here
+\leavevmode\phantomsection\label{def:molh}$h>0$ and $\psi_h$ is the dilate of $\psi$
+to $B_h$. The kernel $K$ is radial, since the law modulo constants is invariant
+under Euclidean motions \cite[Theorem~1.6]{BW} and the bump $\eta$ that
+restores the constant mode in Section~\ref{sec:limit} is radial. Hence $K_h$ is
+a smooth radial covariance. Applying
+Lemma~\ref{lem:rp} to normal derivatives of the bump centred at
+distance $r/2>h$ gives $k_h^{(2j)}(r)\ge0$ for every $j\ge0$.
+The reflection reverses the derivative sign, cancelling the sign
+from differentiating the second translate. Each even derivative is
+bounded for fixed $h$ by stationarity and Cauchy--Schwarz and is
+convex there. Hence it is decreasing, giving the alternating signs
+of all derivatives.
+
+For a nonnegative radial smooth function $w$ of integral one
+supported in $1/2<|x|<1$, monotonicity gives for $r>4h$
+\[
+ 0\le k_h(r)\le \int w_r(x)K_h(x)\,dx .
+\]
+To bound this integral use the positive spectral measure \leavevmode\phantomsection\label{def:sigma}$\sigma$
+of $K$ in the convention
+$\E X(f)^2=\int |\widehat f(p)|^2\,d\sigma(p)$. By
+Theorem~\ref{thm:loc}, testing a dilation of $\psi$ and using
+$\widehat\psi(0)=1$ gives $\sigma(B_u)\le C u^{2\alpha}$ for
+$0<u\le1$. The spectral measure is tempered by the local seminorm
+bound in that proof. Consequently
+\[
+ \left|\int w_r K_h\right|\le
+ \int |\widehat w(rp)|\,d\sigma(p)\le C_w r^{-2\alpha},\qquad r\ge1,
+\]
+by summing over dyadic annuli about $1/r$ and using rapid decrease.
+For any fixed positive lower bound on $r$ the same argument gives
+a uniform finite bound. Taylor's theorem from $r$ back to $r/2$,
+using the derivative signs, gives for $r> 4h$
+\[
+ |k_h^{(j)}(r)|\le j!(2/r)^j k_h(r/2).
+\]
+These estimates give local smooth compactness away from zero as
+$h\downarrow0$. The distributional limit identifies every subsequence.
+Differentiating the radial function proves \eqref{eq:spatial}.
+\end{proof}
+\section{The screening error of a neutral plasma}\label{sec:gas}
+For a \leavevmode\phantomsection\label{def:gas}bounded disk $D$ consider the planar gas with grand partition
+function
+\[
+ Z_D(\lambda)=\sum_{k\ge0}\frac{\lambda^k}{k!}
+ \sum_{\substack{\sigma_i=\pm1\\ \sum_i\sigma_i=0}}
+ \int_{D^k}\prod_{i<j}|x_i-x_j|^{\gamma\sigma_i\sigma_j}
+ \prod_i dx_i,\qquad
+ \lambda=z(2e^{-\gamma_{\rm E}/2})^{\gamma/2}.
+\]
+Here $dx$ is area measure and the empty term is one. Write
+$Q=\sum_i\sigma_i\delta_{x_i}$ for the signed measure under the
+normalized weights. We consider the bulk limit through expanding
+centred disks. Set $c=2\pi\gamma$.
+
+\begin{theorem}[Quantitative screening]\label{thm:screen}
+For every real $f\in C_c^\infty(\R^2)$ put $F_R(x)=f(x/R)$ and
+$J_f=c^{-1}\int|\nabla f|^2$. In the bulk limit, for $R\ge1$,
+\begin{align}
+ 0&\le J_f-\Var Q(F_R)\le C_f R^{-2\alpha},\label{eq:var}\\
+ 0&\le 1-e^{-t^2J_f/2}\E e^{tQ(F_R)}
+ \le C_f t^2 R^{-2\alpha}\quad(t\in\R).\label{eq:mgf}
+\end{align}
+In particular, as $R\to\infty$ the linear statistics $Q(F_R)$ of finitely many
+tests are asymptotically jointly Gaussian with the polarized Dirichlet
+covariance. \leavevmode\phantomsection\label{def:Scov}The reduced charge
+covariance $S$ is a signed measure with
+\begin{equation}\label{eq:screen}
+ \int S(dx)=0,\qquad \int |x|^2 S(dx)=-4/c .
+\end{equation}
+Off the origin it has a smooth nonpositive density, and for $|x|\ge1$
+its absolute value is bounded by $C|x|^{-4-2\alpha}$.
+\end{theorem}
+
+The two identities in \eqref{eq:screen} are the classical screening
+rules in this normalization \cite{SJ}. Screening in the sense of exponential
+decay has been proved at high temperature: by Brydges and Federbush \cite{BF}
+for dilute Coulomb systems in three dimensions, and by Yang \cite{Yang} for the
+two-dimensional gas with small coupling constants and Dirichlet boundary
+conditions; see the discussion in \cite[Section~1.3]{BW}. For the lattice
+Coulomb gas in two dimensions D'Alimonte and Lammers \cite{DL} prove a strong
+form of Debye screening throughout the Debye phase. Theorem~\ref{thm:screen}
+concerns the continuum neutral gas with free boundary conditions, for every
+$0<\beta<4\pi$ and every activity; it gives a power rate, including control of
+the second moment tail, and no exponential decay. The preprint \cite{Li} states
+an exponential bound for the connected densities on separated windows, for every
+$0<\beta<4\pi$ and every activity; with it all moments of the tail of $S$ are
+finite. Its variance bound, inserted in \eqref{eq:shift}, would also give the
+rate $R^{-2}$ in \eqref{eq:var} and \eqref{eq:mgf}.
+For the signed charge of its zero Dirichlet limit, \cite{LiGap} states, for
+every $0<\beta<8\pi$, the covariance identity with its contact term, the
+Gaussian limit with the Dirichlet covariance at variance error $O(R^{-2})$,
+and exponential decay across a strip. Its charge is obtained from a lattice
+expansion with zero boundary data, while the gas of
+Theorem~\ref{thm:screen} is the continuum gas with free boundary conditions
+on disks.
+
+\begin{proof}
+We justify the normalization and the limiting transforms.
+At fixed $m>0$ use the normalized vertices of Lemma~\ref{lem:rp}.
+Expanding \eqref{eq:model} in exponentials gives the pair weights
+\[
+ \prod_{i<j}\exp\{-\gamma\sigma_i\sigma_j C_{0,m}(x_i-x_j)\}
+ \quad\hbox{and per-particle factor}\quad
+ z m^{\gamma/2}e^{\gamma\gamma_{\rm E}/4}.
+\]
+Here $C_{\eps,m}(0)=-\log(m\eps)-\gamma_{\rm E}/2+o(1)$ and
+$C_{0,m}(x)=K_0(m|x|)$ for $x\ne0$, with $K_0$ the modified Bessel
+function. In all the cutoff expansions the individual sign contributions
+to the integrated moments are nonnegative.
+
+For clarity, coefficient convergence can be checked without assuming
+uniform integrability of the pair weights. For any fixed list of signs
+use products of integrated vertices. Each integrated vertex converges
+in every finite norm by the second moment calculation and exponential
+bounds of Lemma~\ref{lem:rp}. On products of separated sets the limiting
+integral has the displayed density. There is no mass on a collision
+diagonal. Indeed on a square $A$ of small side $h$, the second norm
+of an integrated vertex is at most $C_D h^{2-\gamma/2}$ uniformly in
+small $m$ and $\eps$. This follows by integrating the unlike pair
+weight, bounded by $C_D |x-y|^{-\gamma}$ from the heat formula,
+including the one-body factors. Interpolating with the uniform higher
+norms gives an $L^p$ bound $O(h^{1+\delta})$ for some $p>2$ and
+$\delta>0$. Summing over $O_D(h^{-2})$ squares enlarged by a fixed
+factor and using H\"older on two vertices there and the remaining
+ones on $D$ proves the assertion. This also applies as $m\downarrow0$.
+
+Since $K_0(u)=-\log(u/2)-\gamma_{\rm E}+o(1)$ as $u\downarrow0$,
+the resulting power of $m$ is $\gamma(\sum_i\sigma_i)^2/2$.
+Only the neutral terms survive, with activity $\lambda$ as above.
+Uniform exponential bounds justify the full series, also with bounded
+multipliers on the two signs by absolute comparison to increased
+activity. More explicitly, the sum of the absolute unmarked terms at
+double that activity is uniformly bounded, giving geometric control
+of the tails.
+
+For $F$ real, smooth and compactly supported let $g=-\Delta F/c$.
+Gaussian integration of $e^{\ii t X(g)}$ with the vertex expansion
+inserts the factor $\exp(-t\sum_i\sigma_i F(x_i))$ in the limit.
+Indeed $c(-\Delta+m^2)^{-1}g$ tends to $F$ uniformly on compact
+sets, and the heat cutoff can first be removed at fixed mass.
+The remaining Gaussian factor is $\exp(-t^2 J_F/2)$ with
+$J_F=c^{-1}\int |\nabla F|^2$. Charge reversal therefore gives
+\begin{equation}\label{eq:shift}
+ e^{-t^2 J_F/2}\E_D e^{tQ(F)}
+  =\E_{\mathcal P_D}\cos(t X(g)).
+\end{equation}
+\leavevmode\phantomsection\label{def:PD}Here $\mathcal P_D$ takes the two cutoff limits at fixed disk.
+In particular all the charge tests have uniform Gaussian moment bounds
+in the sense of Laplace transforms. Taking disks to infinity gives
+joint convergence in law by tightness, uniform integrability and
+uniqueness of transforms, with the right side taken under $\mathcal P^0$.
+For $F=F_R$, $g=(-\Delta f/c)_R$ in our averaging convention.
+Twice differentiating at zero and using $0\le1-\cos u\le u^2/2$
+proves \eqref{eq:var} and \eqref{eq:mgf} by Theorem~\ref{thm:loc}.
+
+\subsection*{The covariance measure}
+The local exponential bound \eqref{eq:expbulk} passes second
+moments on continuous compact tests to the bulk limit.
+The signed field law is already identified by \eqref{eq:shift}.
+Its stationary covariance is a locally finite signed measure in the
+difference coordinate, denoted $S$. In detail the two-variable
+covariance is locally finite by the count bound, and in coordinates
+$(x,y-x)$ translation invariance gives the product of area and $S$.
+
+By polarization of \eqref{eq:shift},
+\[
+ S=-c^{-1}\Delta\delta_0-c^{-2}\Delta^2 K
+\]
+as distributions for the covariance $K$ of $\mathcal P^0$. This gives
+the density estimate by Theorem~\ref{thm:decay}. To check its sign,
+apply reflection positivity to $X(-\Delta\psi_h)$ and its reflected
+translate with separated supports as in that theorem. The contact
+term vanishes and the sign is reversed. Take $h\downarrow0$.
+Consequently $S$ has finite absolute moments of every order
+$0\le s<2+2\alpha$. The variance formula is
+\[
+ \Var Q(F_R)= R^2\int S(dh)\int f(x)f(x+h/R)\,dx .
+\]
+Divide by $R^2$ and apply dominated convergence to obtain the first
+identity of \eqref{eq:screen}. Subtract the constant term and use the
+second-order Taylor expansion of the autocorrelation. Its linear term
+vanishes and the second-order remainder is dominated after rescaling
+by $C_f |h|^2$. Isotropy and \eqref{eq:var} give
+$J_f=-\frac14\int|h|^2 S(dh)\int|\nabla f|^2$, as claimed.
+\end{proof}
+\section{Mixing of the selected field}\label{sec:mix}
+
+Localization and the equality of the limits also give a result for
+nonlinear observables. If $F$ depends on finitely many integrals
+$X(f_i)$ against smooth compact tests, write \leavevmode\phantomsection\label{def:Fy}$F_y$ for the same
+function of $X(\tau_y f_i)$.
+
+\begin{theorem}\label{thm:mix}
+The law $\mathcal P^0$ is mixing of all orders under translations.
+For bounded Lipschitz functions $F_1,\ldots,F_k$ of finitely many
+such integrals,
+\[
+ \left|\E\prod_{i=1}^k (F_i)_{y_i}-\prod_{i=1}^k \E F_i\right|
+ \le C_{F_1,\ldots,F_k}\left(1+\min_{i\ne j}|y_i-y_j|\right)^{-2\alpha}.
+\]
+In particular the laws obtained by adding $2\pi j$ for integer $j$
+are mutually singular.
+\end{theorem}
+
+\begin{proof}
+First we show that under $\mathcal P^+$ the integrals against
+nonnegative tests are positively associated. We give details of the
+lattice approximation to avoid assuming association for a heat-smoothed
+field. Fix $m>0$ and a bounded disk $D$. On the \leavevmode\phantomsection\label{def:lattice}square lattice
+$h\mathbb Z^2$, with measure $h^2$ per site, use covariance operator
+$2\pi\gamma(m^2-\Delta_h)^{-1}$, where $\Delta_h$ is the
+nearest-neighbour difference Laplacian divided by $h^2$. Denote its
+kernel by $G_h$ and the Gaussian field by $T_h$. With
+$A_m=m^{\gamma/2}\exp(\gamma\gamma_{\rm E}/4)$ use the tilt
+\[
+ \exp\left\{2z A_m h^2\sum_{x\in D\cap h\mathbb Z^2}
+                  e^{G_h(0)/2}\cos T_h(x)\right\}.
+\]
+On finite boxes with zero boundary the Gaussian log density has
+nonnegative mixed derivatives between distinct sites. The tilt
+only changes one-site factors. Thus the FKG inequality applies
+\cite{FKG}, first by discretizing the heights in bounded intervals,
+then by taking limits. At fixed $h$ the zero-boundary covariances
+converge on finite sets to $G_h$ by the killed random walk formula,
+and the tilt is bounded. Hence association holds on the entire lattice.
+
+We check convergence to the continuum tilt. Write \leavevmode\phantomsection\label{def:ph}$p^h_s$ for the
+heat kernel relative to lattice area. Its Fourier representation is
+the integral over $[-\pi/h,\pi/h]^2$ with measure $dp/(2\pi)^2$
+and exponential $e^{-s\omega_h(p)}$, where
+$\omega_h=4h^{-2}\sum_{j=1}^2\sin^2(hp_j/2)$. For $s\ge h^2$,
+\[
+ |p^h_s(0)-(4\pi s)^{-1}|\le C h^2 s^{-2}.
+\]
+Indeed $\omega_h\ge c|p|^2$ on this square and
+$|\omega_h-|p|^2|\le C h^2 |p|^4$. Integrate the exponential
+difference and the Gaussian tail. For smaller times use
+$p^h_s(0)\le h^{-2}$. Consequently
+\[
+ 2\pi\gamma\int_s^\infty e^{-m^2u}p^h_u(0)\,du
+ \le C_m+\gamma\log(1/(\sqrt s\vee h)),\qquad 0\le s\le1,\quad h\le1 .
+\]
+Reveal the independent heat scales downwards as in
+Section~\ref{sec:uv}. The conditional expectation of the normalized
+cosine above is the cosine of the revealed field times the exponential
+of half its revealed variance. The lattice heat operator contracts
+$L^2$, so the bracket from $r^2$ to zero for the integrated tilt
+exponent is bounded by
+\[
+ C_{m,D,z}\int_0^{r^2}(\sqrt s\vee h)^{-\gamma}\,ds
+ \le C_{m,D,z,\gamma} r^{2-\gamma},\qquad 0<r\le1.
+\]
+The same bound at $r=1$ and the bounded initial conditional mean give
+uniform exponential moments. The unrevealed part of any fixed linear
+test has variance $O(r^2)$ by contraction.
+
+At fixed $r>0$ the revealed lattice covariance converges uniformly
+on compact sets along lattice points by the Fourier formula and
+dominated convergence. Joint moments of the integrated conditional
+cosine and the revealed tests therefore converge by Riemann sums
+and the Gaussian formula. The former variable is bounded at this
+scale and the tests are Gaussian, so these moments determine the
+joint law. Let $r\downarrow0$ using the bracket bounds and uniform
+integrability. The normalization agrees with Lemma~\ref{lem:rp}
+because $A_m=\lim_{\eps\to0}\eps^{-\gamma/2}
+e^{-\gamma C_{\eps,m}(0)/2}$. This proves convergence at fixed
+$m,D$ and hence positive association. It passes to the infinite-volume
+limit and then the zero-mass limit on bounded continuous increasing
+functions, and to increasing functions of linear growth by truncation.
+
+By Theorem~\ref{thm:commute} the resulting law is $\mathcal P^0$.
+Write each test as a difference of nonnegative smooth compact tests
+by adding a smooth majorant. For two lists of the resulting field
+coordinates $U,V$, let $A=\sum a_i U_i$ and $B=\sum b_j V_j$ with
+the corresponding coordinate Lipschitz constants for real $F,G$.
+The functions $A\pm F(U)$ and $B\pm G(V)$ are increasing.
+The inequality below is due to Newman \cite{Newman}.
+Adding the two association inequalities for matching signs and then
+for opposite signs gives
+\[
+ |\Cov(F(U),G(V))|\le\sum_{i,j}a_i b_j\Cov(U_i,V_j).
+\]
+Theorem~\ref{thm:decay} bounds the right side for distant translates.
+Separate one factor at a time, using boundedness for the products.
+Real and imaginary parts give the complex version. Bounded Lipschitz
+cylinders are dense for bounded observables in $L^1$ with a common
+supremum bound, by conditional expectations along a countable
+generating family and ordinary finite-dimensional approximation.
+Thus mixing extends to events at all orders. Distinct translated laws
+are ergodic with different means on a unit-integral probe, proving
+mutual singularity.
+\end{proof}
+
+\section{A curvature correction for charge variance}\label{sec:curve}
+The strict inequality $\alpha_*>1/2$ has a use beyond localization.
+It gives a finite third absolute moment of the charge covariance.
+Write \leavevmode\phantomsection\label{def:kM}$k(x)=-S(x)$ for the density with sign reversed off zero and
+\leavevmode\phantomsection\label{def:Mj}put $M_j=\int |x|^j k(x)\,dx$ for $j=1,3$. Both are strictly
+positive by \eqref{eq:screen}.
+
+\begin{corollary}\label{cor:curve}
+For a bounded convex planar region $A$ with $C^3$ boundary of
+strictly positive curvature $k_A$, and $1/2<\alpha<\alpha_*$,
+\[
+ \Var Q(RA)=\frac{M_1}{\pi}R|\partial A|
+ -\frac{M_3}{24\pi R}\int_{\partial A} k_A^2\,ds
+ +O_A(R^{-2\alpha}).
+\]
+For the unit disk the two displayed terms are $2M_1R-M_3/(12R)$.
+\end{corollary}
+
+\begin{proof}
+By the zero total mass of $S$ the variance equals
+$\int R^2 D_A(x/R)k(x)\,dx$, where
+\leavevmode\phantomsection\label{def:DA}$D_A(v)=|A|-|A\cap(A+v)|$. This follows by approximation, since
+the local count bound gives zero expected mass to the boundary.
+For a unit vector $e$ let \leavevmode\phantomsection\label{def:we}$w(e)$ be the width in direction
+$e^\perp$ and $p_\pm(e)$ the two points with tangents parallel to $e$.
+We have uniformly for small $t>0$,
+\begin{equation}\label{eq:chord}
+ D_A(te)=t w(e)-\frac{t^3}{24}
+ \big(k_A(p_+(e))+k_A(p_-(e))\big)+O_A(t^4).
+\end{equation}
+Indeed slice by lines parallel to $e$. A chord of length $l$ contributes
+$\min(l,t)$ to the loss. At distance $y$ from a supporting line
+the chord has length $2\sqrt{2y/k_A(p)}+O(y)$ by Taylor expansion.
+The deficit from $t$ is supported on $y=O(t^2)$ near that end.
+Replacing the chord by its leading term in the integral of $(t-l)_+$
+costs $O(t^4)$ and gives $k_A(p)t^3/24$. Uniformity follows from
+compactness and the positive lower curvature bound.
+
+Averaging over $e$, the width has mean $|\partial A|/\pi$ by
+integrating the absolute projection of the unit tangent and dividing
+by two. The sum of the two curvatures has mean
+$\pi^{-1}\int_{\partial A} k_A^2 ds$ by the normal angle
+parametrization. On $|x|\le c_A R$ the error in the variance is at
+most $C R^{-2}\int_{|x|\le c_A R}|x|^4k(x)\,dx=O(R^{-2\alpha})$
+by Theorem~\ref{thm:screen}. Outside this disk the loss and both
+polynomial terms contribute at most the same order, using
+$2\alpha>1$ for the cubic term. This proves the assertion.
+\end{proof}
+
+At $\beta=4\pi$, which lies just outside the range of
+Corollary~\ref{cor:curve}, the kernel is explicit. By
+\cite[Theorem~1.1 and (1.10)]{BW} the correlations of particle densities off the
+diagonal are $-\mu^4K_0(\mu|x|)^2/(4\pi^2)$ for equal signs and
+$\mu^4K_1(\mu|x|)^2/(4\pi^2)$ for opposite signs, where $\mu=Az$. Hence
+\[
+ S(x)=-\frac{\mu^4}{2\pi^2}\big(K_0(\mu|x|)^2+K_1(\mu|x|)^2\big),
+ \qquad x\ne0 .
+\]
+Its second moment is $-1/\pi=-4/c$, in agreement with \eqref{eq:screen}, and
+$M_1=\mu\pi/8$, $M_3=9\pi/(64\mu)$. Figure~\ref{fig:curvature} compares the two
+terms of Corollary~\ref{cor:curve} with a numerical evaluation of
+$\int R^2D_A(x/R)k(x)\dd x$ for the unit disk. The figure is an illustration at
+the free fermion point and is used in no proof.
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig_curvature.pdf}
+\caption{Charge variance in a disk of radius $R$ at $\beta=4\pi$ and $\mu=1$,
+computed by quadrature from the explicit kernel. Left: $\Var Q(RA)/R$, the
+perimeter coefficient $2M_1=\pi/4$ (dashed) and the two-term expression
+$2M_1-M_3/(12R^2)$ (dotted). Right: $R(2M_1R-\Var Q(RA))$ approaches
+$M_3/12=3\pi/256$.}
+\label{fig:curvature}
+\end{figure}
+
+\section*{Scope and open questions}
+The argument gives no mass gap. A covariance bounded by a power of
+distance can decay more slowly than exponentially. The comparison
+also stops at the free fermion point. For $\gamma>2$ the positive
+semidefinite order in Section~\ref{sec:limit} goes in the wrong
+direction and the integral in \eqref{eq:integral} diverges as the
+lower cutoff vanishes. The pressure argument for the two orders of
+limits uses finite particle intensity and does not include $\gamma=2$.
+
+For $0<\beta<4\pi$ the preprint \cite{Li}, and for the limit from zero Dirichlet
+boxes with $0<\beta<8\pi$ the preprint \cite{LiGap}, state localization, a
+spectral gap and exponential decay. Neither is refereed. If their statements
+hold, two questions remain for the present method. Can the comparison with
+the free fermion point be sharpened to give exponential decay, and so a second
+proof of the gap below $4\pi$? For $4\pi<\beta<6\pi$, does the Dirichlet limit
+of \cite{LiGap} agree on tests of integral zero with the law modulo constants of
+\cite[Theorem~1.6]{BW}? Of the two preprints only \cite{Li} states an identification
+with that construction, and only below $4\pi$.
+
+\section*{Acknowledgments}
+The research was carried out by AI agents, Codex (OpenAI) and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+This research is supported by ERC grant 101041711, the Simons Foundation,
+Convex Nexus Capital, Israel Science Foundation grants 2258/19 and 4101/25, and
+Axia through the BRAG Research Partnership. The research project acknowledges
+computational resources provided in part by Google Cloud through its education
+credits program (credit 530550103).
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Data and code availability}
+No data were used. The two figures are evaluations of formulas stated in the
+text and in their captions, by numerical quadrature, with a Python script that
+accompanies the source of this paper. The Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}, the Math Brain method at
+\url{https://github.com/yspennstate/math-brain-public}, and this paper at
+\url{https://github.com/yspennstate/planar-sine-gordon-localization}. The methods
+of the project are described in~\cite{MathBrainRepo,MathBrainPaper,BrainFramework}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Yitzchak Shmalo directed the research programme and requested a
+cross-disciplinary investigation using Math Brain. OpenAI's ChatGPT (Codex)
+developed the covariance comparison, the estimates and their applications, and
+drafted the manuscript. Anthropic's Claude (Sonnet 5.6) read the proofs, wrote
+out the identity \eqref{eq:disktwo} and the passage to the limit in
+Section~\ref{sec:commute}, revised the account of earlier work against the
+sources, computed the figures and prepared the table of notation. The arguments
+have not been peer reviewed or checked with a proof assistant. The author takes
+full responsibility for the content of this paper.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BMW} R. Bauerschmidt, S. Mason and C. Webb, Twisted Dirac operators and fractional correlations of the massless sine-Gordon model at the free fermion point, 2025. \href{https://arxiv.org/abs/2508.14806}{arXiv:2508.14806}.
+\bibitem{BW} R. Bauerschmidt and C. Webb, The Coleman correspondence at the free fermion point, \emph{J. Eur. Math. Soc.} \textbf{26} (2024), 3137--3241. \href{https://arxiv.org/abs/2010.07096v3}{arXiv:2010.07096v3}.
+\bibitem{BF} D. C. Brydges and P. Federbush, Debye screening, \emph{Comm. Math. Phys.} \textbf{73} (1980), 197--246.
+\bibitem{DL} L. D'Alimonte and P. Lammers, Free energy analyticity of the disordered XY model and Debye screening in the 2D Coulomb gas, 2026. \href{https://arxiv.org/abs/2603.28734}{arXiv:2603.28734}.
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre, Correlation inequalities on some partially ordered sets, \emph{Comm. Math. Phys.} \textbf{22} (1971), 89--103.
+\bibitem{Froehlich} J. Fr\"ohlich, Classical and quantum statistical mechanics in one and two dimensions: two-component Yukawa- and Coulomb systems, \emph{Comm. Math. Phys.} \textbf{47} (1976), 233--268.
+\bibitem{FP} J. Fr\"ohlich and Y. M. Park, Correlation inequalities and the thermodynamic limit for classical and quantum continuous systems, \emph{Comm. Math. Phys.} \textbf{59} (1978), 235--266.
+\bibitem{Ledoux} M. Ledoux, \emph{The concentration of measure phenomenon}, Mathematical Surveys and Monographs 89, AMS, 2001.
+\bibitem{Newman} C. M. Newman, Normal fluctuations and the FKG inequalities, \emph{Comm. Math. Phys.} \textbf{74} (1980), 119--128.
+\bibitem{Park} Y. M. Park, Massless quantum sine-Gordon equation in two space-time dimensions: correlation inequalities and infinite volume limit, \emph{J. Math. Phys.} \textbf{18} (1977), 2423--2426.
+\bibitem{Radu} A. F. Radu, Log-Sobolev inequality for the sine-Gordon model in the subcritical regime, 2026. \href{https://arxiv.org/abs/2611.01403v2}{arXiv:2611.01403v2}.
+\bibitem{SJ} L. \v Samaj and B. Jancovici, Large-distance behavior of particle correlations in the two-dimensional two-component plasma, \emph{J. Stat. Phys.} \textbf{106} (2002), 301--321. \href{https://arxiv.org/abs/cond-mat/0104292}{arXiv:cond-mat/0104292}.
+\bibitem{Li} M. Li, Debye screening in the plane, version 1.0.4 with a Lean supplement, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25337799}{doi:10.5281/zenodo.25337799}.
+\bibitem{LiGap} M. Li, A mass gap for the planar sine-Gordon field for $0<\beta^2<8\pi$, version of 22 December 2026. \href{https://doi.org/10.5281/zenodo.25533303}{doi:10.5281/zenodo.25533303},
+\url{https://github.com/mengkunli-byte/sine-gordon-mass-gap}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{Vihko} S. Vihko, The massless sine-Gordon model with logarithmic correlations in arbitrary dimension, 2026. \href{https://arxiv.org/abs/2606.06657}{arXiv:2606.06657}.
+\bibitem{Yang} W.-S. Yang, Debye screening for two-dimensional Coulomb systems at high temperatures, \emph{J. Stat. Phys.} \textbf{49} (1987), 1--32.
+\end{thebibliography}
+
+\section*{Table of notation}
+\begin{longtable}{@{}p{0.23\textwidth}p{0.56\textwidth}p{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Location\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Location\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\raggedright $\eps$, $s$ & \raggedright short-distance cutoff and heat-kernel time & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[def:cov]{p.~\pageref*{def:cov}}}\tabularnewline[2pt]
+\raggedright $\beta$, $\gamma$ & \raggedright sine-Gordon coupling and $\gamma=\beta/(2\pi)$, with $0<\gamma<2$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[def:gamma]{p.~\pageref*{def:gamma}}}\tabularnewline[2pt]
+\raggedright $X$, $\varphi$ & \raggedright phase field and the field of unit normalisation, $X=\sqrt\beta\,\varphi$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[def:phase]{p.~\pageref*{def:phase}}}\tabularnewline[2pt]
+\raggedright $B_L$ & \raggedright open disk of radius $L$ about zero & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[def:disk]{p.~\pageref*{def:disk}}}\tabularnewline[2pt]
+\raggedright $C_{\eps,m}$ & \raggedright heat-kernel regularised covariance with mass $m$ and short-distance cutoff $\eps$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[def:cov]{p.~\pageref*{def:cov}}}\tabularnewline[2pt]
+\raggedright $z$ & \raggedright activity of the cosine interaction & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[eq:model]{p.~\pageref*{eq:model}}}\tabularnewline[2pt]
+\raggedright $\mathcal P$, $X(f)$ & \raggedright limit law of the field modulo constants, and the field integrated against $f$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[def:P]{p.~\pageref*{def:P}}}\tabularnewline[2pt]
+\raggedright $f_R$, $\tau_yf$ & \raggedright dilate $R^{-2}f(\cdot/R)$ and translate $f(\cdot-y)$ of a test & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[def:fR]{p.~\pageref*{def:fR}}}\tabularnewline[2pt]
+\raggedright $\kappa$, $\alpha_*$, $\alpha$ & \raggedright the exponents $1-\gamma/2$ and $(4-\gamma)/(8-3\gamma)$, and any number in $(0,\alpha_*)$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[def:kappa]{p.~\pageref*{def:kappa}}}\tabularnewline[2pt]
+\raggedright $\mathcal P^0$, $\mathcal P^+$ & \raggedright stationary lift of $\mathcal P$, and the limit with the mass removed after the volume & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[def:P0]{p.~\pageref*{def:P0}}}\tabularnewline[2pt]
+\raggedright $K$ & \raggedright covariance kernel of $X$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}}, \mbox{\hyperref[thm:decay]{p.~\pageref*{thm:decay}}}\tabularnewline[2pt]
+\raggedright $\langle\,\cdot\,\rangle_{K,\rho}$ & \raggedright expectation for Gaussian covariance $K$ tilted by $\exp\int\cos X\,d\rho$ & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[lem:order]{p.~\pageref*{lem:order}}}\tabularnewline[2pt]
+\raggedright $b$, $\mu$, $A$, $\gamma_{\rm E}$ & \raggedright effective fermion activity, fermion mass $\mu=Ab$, the constant $A=4\pi e^{-\gamma_{\rm E}/2}$, and Euler's constant & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:mu]{p.~\pageref*{def:mu}}}\tabularnewline[2pt]
+\raggedright $B_r$ & \raggedright disk of radius $r$ about zero & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:Br]{p.~\pageref*{def:Br}}}\tabularnewline[2pt]
+\raggedright $\psi_1$, $\psi_2$, $\bar\psi_1$, $\bar\psi_2$ & \raggedright components of the Dirac fermion field and its conjugate & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\tabularnewline[2pt]
+\raggedright $K_0$, $K_1$ & \raggedright modified Bessel functions of the second kind & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:K01]{p.~\pageref*{def:K01}}}\tabularnewline[2pt]
+\raggedright $\Phi$, $\Psi$ & \raggedright interaction corrections to the two-point function on the two sides of the disk identity & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:Phi]{p.~\pageref*{def:Phi}}}\tabularnewline[2pt]
+\raggedright $I_k$, $I_0$ & \raggedright iterated massless kernels with $k$ points in $B_1$ & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:Ik]{p.~\pageref*{def:Ik}}}\tabularnewline[2pt]
+\raggedright $F(u)$ & \raggedright radial multiplier of the covariance at $\beta=4\pi$ & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}\tabularnewline[2pt]
+\raggedright $S_D$, $S_\mu$, $\mathcal D$ & \raggedright Dirac kernels for the masses $\mu{\bf1}_{B_1}$ and $\mu$, and the differential part of the Dirac operator & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:SD]{p.~\pageref*{def:SD}}}\tabularnewline[2pt]
+\raggedright $S_0$, $S_{ij}$ & \raggedright massless Dirac kernel, and the matrix entries of a Dirac kernel & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:S0]{p.~\pageref*{def:S0}}}\tabularnewline[2pt]
+\raggedright $\zeta_{\mathsf D}$, $(a_{\mathsf D},b_{\mathsf D})$ & \raggedright phase and spinor indices attached to a complex derivative $\mathsf D$ & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:zeta]{p.~\pageref*{def:zeta}}}\tabularnewline[2pt]
+\raggedright $\E_{D,b}$, $\E_0$ & \raggedright cutoff limits of the expectation in $B_1$ with activity $b$, and of the free field & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[eq:disktwo]{p.~\pageref*{eq:disktwo}}}\tabularnewline[2pt]
+\raggedright $h$ & \raggedright vector field on $B_{3/4}$ with $f=\operatorname{div}h$ & \mbox{\hyperref[sec:fermion]{\S\ref*{sec:fermion}}}, \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\tabularnewline[2pt]
+\raggedright $D$ & \raggedright in the scale comparison, the unit disk $B_1$ & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[def:D3]{p.~\pageref*{def:D3}}}\tabularnewline[2pt]
+\raggedright $d$, $q$, $U$, $Y$ & \raggedright intermediate cutoff, coefficient of the short wavelengths, and the two independent Gaussian fields with $X=U+Y$ & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[def:UY]{p.~\pageref*{def:UY}}}\tabularnewline[2pt]
+\raggedright $H$, $H_d$ & \raggedright exponents of the two tilts & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[eq:tilts]{p.~\pageref*{eq:tilts}}}\tabularnewline[2pt]
+\raggedright $P$, $P_d$, $L$ & \raggedright the two tilted laws, and $L=1+\log(1/d)$ & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[def:PPd]{p.~\pageref*{def:PPd}}}\tabularnewline[2pt]
+\raggedright $\|\cdot\|_{p,\nu}$ & \raggedright $L^p$ norm under a probability law $\nu$ & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[def:norm]{p.~\pageref*{def:norm}}}\tabularnewline[2pt]
+\raggedright $a$, $\xi$ & \raggedright exponent with $b\le d^{-a}$, and $\xi=(1-3a)/2$ & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[lem:shell]{p.~\pageref*{lem:shell}}}\tabularnewline[2pt]
+\raggedright $G$, $p_s$, $Y_r$ & \raggedright Gaussian reference law and its expectation, planar heat kernel, and partially revealed fine field & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[def:G]{p.~\pageref*{def:G}}}\tabularnewline[2pt]
+\raggedright $X_r$ & \raggedright the field $U+Y_r$ at intermediate resolution & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[def:Xr]{p.~\pageref*{def:Xr}}}\tabularnewline[2pt]
+\raggedright $M_r$, $a_r$ & \raggedright conditional mean of $H$ and its deterministic coefficient & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[def:Mr]{p.~\pageref*{def:Mr}}}\tabularnewline[2pt]
+\raggedright $V$ & \raggedright bracket of the fine-scale martingale & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[eq:bracket]{p.~\pageref*{eq:bracket}}}\tabularnewline[2pt]
+\raggedright $Q$ & \raggedright in the scale comparison, the auxiliary probability law & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[eq:ratio]{p.~\pageref*{eq:ratio}}}\tabularnewline[2pt]
+\raggedright $W_t$ & \raggedright part of $U$ built from heat times at least $t^2$ & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[def:Wt]{p.~\pageref*{def:Wt}}}\tabularnewline[2pt]
+\raggedright $A_\pm$ & \raggedright conditional attenuation factors of the doubled sine products & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[def:Apm]{p.~\pageref*{def:Apm}}}\tabularnewline[2pt]
+\raggedright $v_*$, $T$ & \raggedright deterministic value of the bracket, and the remainder $M_d-H_d+(V-v_*)/2$ & \mbox{\hyperref[sec:uv]{\S\ref*{sec:uv}}}, \mbox{\hyperref[def:vstar]{p.~\pageref*{def:vstar}}}\tabularnewline[2pt]
+\raggedright $Z$ & \raggedright rescaled activity $zR^{2-\gamma/2}$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}}, \mbox{\hyperref[def:Z]{p.~\pageref*{def:Z}}}\tabularnewline[2pt]
+\raggedright $X^0$, $\eta$ & \raggedright lifted field, and the radial probability density used to define it & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}}, \mbox{\hyperref[def:X0]{p.~\pageref*{def:X0}}}\tabularnewline[2pt]
+\raggedright $\mathcal P_m$ & \raggedright infinite-volume law at positive mass $m$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}}, \mbox{\hyperref[def:Pm]{p.~\pageref*{def:Pm}}}\tabularnewline[2pt]
+\raggedright $D$, $L$, $Z_{D,m,\eps}(w)$, $N$, $Q$ & \raggedright in the agreement proof: a square of side $L$, its partition function with activity $w$, the particle number and the signed particle measure & \mbox{\hyperref[sec:commute]{\S\ref*{sec:commute}}}, \mbox{\hyperref[def:square]{p.~\pageref*{def:square}}}\tabularnewline[2pt]
+\raggedright $\boldsymbol s$, $\rho^{\boldsymbol s}$ & \raggedright list of signs and the factorial densities of particles with those signs & \mbox{\hyperref[sec:commute]{\S\ref*{sec:commute}}}, \mbox{\hyperref[def:rho]{p.~\pageref*{def:rho}}}\tabularnewline[2pt]
+\raggedright $h$ & \raggedright continuous compactly supported test function on the square & \mbox{\hyperref[sec:commute]{\S\ref*{sec:commute}}}, \mbox{\hyperref[def:testh]{p.~\pageref*{def:testh}}}\tabularnewline[2pt]
+\raggedright $J^{\boldsymbol s}$ & \raggedright insertion densities, with the activities removed & \mbox{\hyperref[sec:commute]{\S\ref*{sec:commute}}}, \mbox{\hyperref[def:Js]{p.~\pageref*{def:Js}}}\tabularnewline[2pt]
+\raggedright $p_m(z)$, $n_m(z)$ & \raggedright pressure and bulk particle intensity at mass $m$ & \mbox{\hyperref[sec:commute]{\S\ref*{sec:commute}}}, \mbox{\hyperref[def:pm]{p.~\pageref*{def:pm}}}\tabularnewline[2pt]
+\raggedright $\bar Y$, $Y^\circ$ & \raggedright mean over $D$ of the added field and the mean-zero remainder & \mbox{\hyperref[sec:commute]{\S\ref*{sec:commute}}}, \mbox{\hyperref[def:Ycirc]{p.~\pageref*{def:Ycirc}}}\tabularnewline[2pt]
+\raggedright $N_m(t)$, $D_m(t)$ & \raggedright numerator and denominator series of the insertion measure at activity $z+th$ & \mbox{\hyperref[sec:commute]{\S\ref*{sec:commute}}}, \mbox{\hyperref[def:NmDm]{p.~\pageref*{def:NmDm}}}\tabularnewline[2pt]
+\raggedright $J_+$, $J_0$ & \raggedright bulk insertion measures as $m\downarrow0$ and at $m=0$ & \mbox{\hyperref[sec:commute]{\S\ref*{sec:commute}}}, \mbox{\hyperref[def:Jplus]{p.~\pageref*{def:Jplus}}}\tabularnewline[2pt]
+\raggedright $T$ & \raggedright in the reflection argument, the Gaussian phase with covariance $\gamma C_{0,m}$ & \mbox{\hyperref[sec:rp]{\S\ref*{sec:rp}}}, \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\tabularnewline[2pt]
+\raggedright $I(w)$ & \raggedright renormalised cosine integral against a weight $w$ & \mbox{\hyperref[sec:rp]{\S\ref*{sec:rp}}}, \mbox{\hyperref[def:Iw]{p.~\pageref*{def:Iw}}}\tabularnewline[2pt]
+\raggedright $\psi$, $K_h$, $k_h$ & \raggedright mollifier, mollified covariance and its radial profile & \mbox{\hyperref[sec:rp]{\S\ref*{sec:rp}}}, \mbox{\hyperref[def:Kh]{p.~\pageref*{def:Kh}}}\tabularnewline[2pt]
+\raggedright $h$, $\psi_h$ & \raggedright mollification scale, and the dilate of $\psi$ to that scale & \mbox{\hyperref[sec:rp]{\S\ref*{sec:rp}}}, \mbox{\hyperref[def:molh]{p.~\pageref*{def:molh}}}\tabularnewline[2pt]
+\raggedright $\sigma$ & \raggedright spectral measure of $K$ & \mbox{\hyperref[sec:rp]{\S\ref*{sec:rp}}}, \mbox{\hyperref[def:sigma]{p.~\pageref*{def:sigma}}}\tabularnewline[2pt]
+\raggedright $Z_D(\lambda)$, $\lambda$, $Q$, $c$ & \raggedright in the plasma section: grand partition function of the neutral gas, its activity, the signed charge measure and $c=2\pi\gamma$ & \mbox{\hyperref[sec:gas]{\S\ref*{sec:gas}}}, \mbox{\hyperref[def:gas]{p.~\pageref*{def:gas}}}\tabularnewline[2pt]
+\raggedright $F_R$, $J_f$ & \raggedright dilated test $f(x/R)$ and its Dirichlet energy divided by $c$ & \mbox{\hyperref[sec:gas]{\S\ref*{sec:gas}}}, \mbox{\hyperref[thm:screen]{p.~\pageref*{thm:screen}}}\tabularnewline[2pt]
+\raggedright $S$ & \raggedright reduced charge covariance measure of the gas & \mbox{\hyperref[sec:gas]{\S\ref*{sec:gas}}}, \mbox{\hyperref[def:Scov]{p.~\pageref*{def:Scov}}}\tabularnewline[2pt]
+\raggedright $\mathcal P_D$ & \raggedright law in a fixed disk after the two cutoff limits & \mbox{\hyperref[sec:gas]{\S\ref*{sec:gas}}}, \mbox{\hyperref[def:PD]{p.~\pageref*{def:PD}}}\tabularnewline[2pt]
+\raggedright $F_y$ & \raggedright observable $F$ evaluated on tests translated by $y$ & \mbox{\hyperref[sec:mix]{\S\ref*{sec:mix}}}, \mbox{\hyperref[def:Fy]{p.~\pageref*{def:Fy}}}\tabularnewline[2pt]
+\raggedright $h$, $G_h$, $T_h$, $A_m$ & \raggedright in the mixing proof: lattice spacing, lattice covariance, lattice Gaussian field and normalising constant & \mbox{\hyperref[sec:mix]{\S\ref*{sec:mix}}}, \mbox{\hyperref[def:lattice]{p.~\pageref*{def:lattice}}}\tabularnewline[2pt]
+\raggedright $p^h_s$, $\omega_h$ & \raggedright lattice heat kernel and the symbol of the lattice Laplacian & \mbox{\hyperref[sec:mix]{\S\ref*{sec:mix}}}, \mbox{\hyperref[def:ph]{p.~\pageref*{def:ph}}}\tabularnewline[2pt]
+\raggedright $k$ & \raggedright charge covariance density with its sign reversed & \mbox{\hyperref[sec:curve]{\S\ref*{sec:curve}}}, \mbox{\hyperref[def:kM]{p.~\pageref*{def:kM}}}\tabularnewline[2pt]
+\raggedright $M_j$ & \raggedright moments $\int|x|^jk(x)\,dx$ of orders one and three & \mbox{\hyperref[sec:curve]{\S\ref*{sec:curve}}}, \mbox{\hyperref[def:Mj]{p.~\pageref*{def:Mj}}}\tabularnewline[2pt]
+\raggedright $A$, $k_A$, $RA$ & \raggedright in the curvature section: a convex region, the curvature of its boundary and its dilate & \mbox{\hyperref[sec:curve]{\S\ref*{sec:curve}}}, \mbox{\hyperref[cor:curve]{p.~\pageref*{cor:curve}}}\tabularnewline[2pt]
+\raggedright $\Var$, $\Cov$ & \raggedright variance and covariance & \mbox{\hyperref[sec:rp]{\S\ref*{sec:rp}}}, \mbox{\hyperref[def:var]{p.~\pageref*{def:var}}}\tabularnewline[2pt]
+\raggedright $D_A(v)$ & \raggedright area of $A$ lost under a shift by $v$ & \mbox{\hyperref[sec:curve]{\S\ref*{sec:curve}}}, \mbox{\hyperref[def:DA]{p.~\pageref*{def:DA}}}\tabularnewline[2pt]
+\raggedright $w(e)$, $p_\pm(e)$ & \raggedright width of $A$ across direction $e$, and the boundary points with tangent parallel to $e$ & \mbox{\hyperref[sec:curve]{\S\ref*{sec:curve}}}, \mbox{\hyperref[def:we]{p.~\pageref*{def:we}}}\tabularnewline[2pt]
+\end{longtable}
+\end{document}
